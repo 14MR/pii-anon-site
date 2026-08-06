@@ -6,6 +6,7 @@
 <title>Can Someone Recover Text From a Blurred Screenshot?</title>
 <meta name="description" content="Most apps' blur is a removable overlay, not a deletion. Why that matters, what a destructive flatten changes, and why solid fill still beats blur.">
 <link rel="canonical" href="https://redactoffline.app/why-blurred-screenshots-can-be-unredacted/">
+<link rel="preload" href="/assets/fonts/archivo-latin-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/style.css">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="RedactOffline">
@@ -13,7 +14,7 @@
 <meta property="og:description" content="Most apps' blur is a removable overlay, not a deletion. Why that matters, what a destructive flatten changes, and why solid fill still beats blur.">
 <meta property="og:url" content="https://redactoffline.app/why-blurred-screenshots-can-be-unredacted/">
 <meta property="og:image" content="https://redactoffline.app/assets/img/og-image.png">
-<meta property="og:image:alt" content="RedactOffline wordmark next to a mock screenshot with two lines of text redacted with a solid blue bar.">
+<meta property="og:image:alt" content="RedactOffline wordmark next to a mock screenshot with two lines of text redacted with a solid black bar.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Can Someone Recover Text From a Blurred Screenshot?">
 <meta name="twitter:description" content="Most apps' blur is a removable overlay, not a deletion. Why that matters, what a destructive flatten changes, and why solid fill still beats blur.">
@@ -22,7 +23,7 @@
 { "@context": "https://schema.org", "@type": "WebSite", "name": "RedactOffline", "url": "https://redactoffline.app/" }
 </script>
 <script type="application/ld+json">
-{ "@context": "https://schema.org", "@type": "Person", "name": "Timur Mustafin", "url": "https://redactoffline.app/", "email": "mailto:timur@mustafin.dev" }
+{ "@context": "https://schema.org", "@type": "Person", "name": "Timur Mustafin", "url": "https://redactoffline.app/about/", "email": "mailto:timur@mustafin.dev" }
 </script>
 <script type="application/ld+json">
 {
@@ -41,20 +42,19 @@
 <body>
 <header class="site">
   <div class="wrap">
-    <a class="logo" href="/">RedactOffline</a>
+    <a class="brand" href="/">RedactOffline</a>
     <nav class="primary">
       <a href="/how-it-works/">How it works</a>
-      <a href="/why-blurred-screenshots-can-be-unredacted/">Why blur fails</a>
+      <a href="/why-blurred-screenshots-can-be-unredacted/" aria-current="page">Why blur fails</a>
       <a href="/alternatives/">Alternatives</a>
       <a href="/faq/">FAQ</a>
-      <a href="/privacy/">Privacy</a>
       <a href="/support/">Support</a>
     </nav>
   </div>
 </header>
 
 <main>
-  <div class="wrap">
+  <div class="wrap narrow prose">
     <h1>Can someone recover text from a blurred screenshot?</h1>
     <p class="byline">Last updated: <span class="last-updated">August 6, 2026</span></p>
     <p class="lede">Often, yes. In most photo and markup apps, the blur or black box you draw is a separate editable layer sitting on top of the original image — remove the layer, or revert the edit, and the original text is back, unchanged. A tool that flattens the blur into the actual pixels closes that specific hole. It does not, on its own, make blur as safe as a solid fill: pixel-level blurring and pixelation are known to be reversible in principle, and screenshots of text are an easier target than most images because the alphabet is small and predictable.</p>
@@ -85,7 +85,7 @@
 
     <h2>So does flattening the blur help at all, or should I just always use solid?</h2>
     <p>It helps, it just doesn't help as much as solid fill. Flattening removes the zero-effort attack — no one can revert or peel off a baked-in blur the way they can with Markup's black box. What's left is a much harder, model-based attack that requires someone to specifically target your image with the right tools and, in most real-world sharing situations, the motivation to bother. That's a meaningfully smaller attack surface than an editable overlay, but it is not the same guarantee as "the original pixels are gone," which is what solid fill actually delivers.</p>
-    <p>Recommending against one of our own redaction styles for sensitive content isn't a hedge — it's the accurate technical position. Use blur or pixelate when you want to obscure something that doesn't carry real risk if it's ever partially reconstructed — a busy background, a logo, something you'd rather not show but wouldn't be harmed by. Use <strong>solid fill</strong> for anything that actually matters: card numbers, ID numbers, addresses, phone numbers, full names tied to sensitive content, MRZ lines on passports or ID cards.</p>
+    <p>Recommending against the two paid redaction styles, in favour of the free one, isn't a hedge — it's the accurate technical position. Use blur or pixelate when you want to obscure something that doesn't carry real risk if it's ever partially reconstructed — a busy background, a logo, something you'd rather not show but wouldn't be harmed by. Use <strong>solid fill</strong> for anything that actually matters: card numbers, ID numbers, addresses, phone numbers, full names tied to sensitive content, MRZ lines on passports or ID cards.</p>
 
     <h2>What should I actually do before sharing a screenshot?</h2>
     <ol>
@@ -105,34 +105,23 @@
       </ul>
     </div>
 
-    <div class="related">
-      <h2>Read next</h2>
-      <ul>
-        <li><a href="/how-it-works/">How it works</a> — the detection and flattening pipeline in detail.</li>
-        <li><a href="/redactoffline-vs-apple-markup/">RedactOffline vs Apple Markup</a> — the revert-to-original problem, compared directly.</li>
-        <li><a href="/how-to-remove-personal-information-from-a-screenshot-on-iphone/">How to redact a screenshot on iPhone</a>.</li>
-      </ul>
-    </div>
   </div>
 </main>
 
 <footer class="site">
   <div class="wrap">
-    <nav>
-      <a href="/">Home</a>
-      <a href="/how-it-works/">How it works</a>
-      <a href="/why-blurred-screenshots-can-be-unredacted/">Why blurred screenshots can be unredacted</a>
-      <a href="/how-to-remove-personal-information-from-a-screenshot-on-iphone/">Redact a screenshot on iPhone</a>
-      <a href="/before-you-paste-a-screenshot-into-chatgpt/">Before you paste into ChatGPT</a>
-      <a href="/alternatives/">Alternatives</a>
-      <a href="/redactoffline-vs-apple-markup/">vs Apple Markup</a>
-      <a href="/redactoffline-vs-signal/">vs Signal</a>
-      <a href="/redactoffline-vs-redact/">vs Redact</a>
-      <a href="/faq/">FAQ</a>
-      <a href="/privacy/">Privacy</a>
-      <a href="/support/">Support</a>
-    </nav>
-    <p>RedactOffline is published by Timur Mustafin. Support: <a href="mailto:timur@mustafin.dev">timur@mustafin.dev</a>.</p>
+    <div class="footer-top">
+      <nav>
+        <a href="/how-it-works/">How it works</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/about/">About</a>
+        <a href="/changelog/">Changelog</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/support/">Support</a>
+      </nav>
+      <a class="btn-secondary" href="/download/">Get RedactOffline &rarr;</a>
+    </div>
+    <p>Published by Timur Mustafin. <a href="mailto:timur@mustafin.dev">timur@mustafin.dev</a>. Last updated <span class="last-updated">August 6, 2026</span>.</p>
   </div>
 </footer>
 </body>

@@ -6,6 +6,7 @@
 <title>How to Remove Personal Info From a Screenshot on iPhone</title>
 <meta name="description" content="Step-by-step: redact text in a screenshot using the RedactOffline app or its Share Extension, and where Apple's Markup tool falls short.">
 <link rel="canonical" href="https://redactoffline.app/how-to-remove-personal-information-from-a-screenshot-on-iphone/">
+<link rel="preload" href="/assets/fonts/archivo-latin-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/style.css">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="RedactOffline">
@@ -13,7 +14,7 @@
 <meta property="og:description" content="Step-by-step: redact text in a screenshot using the RedactOffline app or its Share Extension, and where Apple's Markup tool falls short.">
 <meta property="og:url" content="https://redactoffline.app/how-to-remove-personal-information-from-a-screenshot-on-iphone/">
 <meta property="og:image" content="https://redactoffline.app/assets/img/og-image.png">
-<meta property="og:image:alt" content="RedactOffline wordmark next to a mock screenshot with two lines of text redacted with a solid blue bar.">
+<meta property="og:image:alt" content="RedactOffline wordmark next to a mock screenshot with two lines of text redacted with a solid black bar.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="How to Remove Personal Info From a Screenshot on iPhone">
 <meta name="twitter:description" content="Step-by-step: redact text in a screenshot using the RedactOffline app or its Share Extension, and where Apple's Markup tool falls short.">
@@ -22,7 +23,7 @@
 { "@context": "https://schema.org", "@type": "WebSite", "name": "RedactOffline", "url": "https://redactoffline.app/" }
 </script>
 <script type="application/ld+json">
-{ "@context": "https://schema.org", "@type": "Person", "name": "Timur Mustafin", "url": "https://redactoffline.app/", "email": "mailto:timur@mustafin.dev" }
+{ "@context": "https://schema.org", "@type": "Person", "name": "Timur Mustafin", "url": "https://redactoffline.app/about/", "email": "mailto:timur@mustafin.dev" }
 </script>
 <script type="application/ld+json">
 {
@@ -37,7 +38,7 @@
     { "@type": "HowToStep", "position": 2, "name": "Import the screenshot", "text": "Import the screenshot from your photo library, take a new photo, or import several at once with batch import." },
     { "@type": "HowToStep", "position": 3, "name": "Review the detected regions", "text": "Review the automatically detected text regions, each labeled by type, such as email, phone number, address, or credit card number." },
     { "@type": "HowToStep", "position": 4, "name": "Adjust the selection", "text": "Tap to accept or remove any detected region, or manually select additional text the detector missed." },
-    { "@type": "HowToStep", "position": 5, "name": "Choose a redaction style", "text": "Choose solid fill for anything sensitive, or blur or pixelate for lower-stakes content." },
+    { "@type": "HowToStep", "position": 5, "name": "Choose a redaction style", "text": "Choose solid fill for anything sensitive. Blur and pixelate, which the one-time purchase unlocks, suit lower-stakes content." },
     { "@type": "HowToStep", "position": 6, "name": "Export the redacted image", "text": "Export by saving to Photos, sharing, or copying to the pasteboard. The original photo is never modified." }
   ]
 }
@@ -46,20 +47,19 @@
 <body>
 <header class="site">
   <div class="wrap">
-    <a class="logo" href="/">RedactOffline</a>
+    <a class="brand" href="/">RedactOffline</a>
     <nav class="primary">
       <a href="/how-it-works/">How it works</a>
       <a href="/why-blurred-screenshots-can-be-unredacted/">Why blur fails</a>
       <a href="/alternatives/">Alternatives</a>
       <a href="/faq/">FAQ</a>
-      <a href="/privacy/">Privacy</a>
       <a href="/support/">Support</a>
     </nav>
   </div>
 </header>
 
 <main>
-  <div class="wrap">
+  <div class="wrap narrow prose">
     <h1>How to remove personal information from a screenshot on iPhone</h1>
     <p class="byline">Last updated: <span class="last-updated">August 6, 2026</span></p>
     <p class="lede">Open the screenshot in RedactOffline, let it automatically detect text like phone numbers and addresses, choose which regions to redact and with which style, then export. You can also skip opening the app entirely and redact a screenshot straight from the Share sheet in Photos, Messages, or Safari, using RedactOffline's Share Extension. Both paths run entirely on the device, with no upload step.</p>
@@ -81,7 +81,7 @@
       <li>Import the screenshot from your photo library, take a new photo, or import several at once with batch import.</li>
       <li>Review the automatically detected text regions, each labeled by type, such as email, phone number, address, or credit card number.</li>
       <li>Tap to accept or remove any detected region, or manually select additional text the detector missed.</li>
-      <li>Choose solid fill for anything sensitive, or blur or pixelate for lower-stakes content.</li>
+      <li>Choose solid fill for anything sensitive. Blur and pixelate, which the one-time purchase unlocks, suit lower-stakes content.</li>
       <li>Export by saving to Photos, sharing, or copying to the pasteboard. The original photo is never modified.</li>
     </ol>
 
@@ -99,7 +99,7 @@
     <p>The bigger issue is that Markup edits are non-destructive by design. A black box you draw over a phone number can be removed later by anyone with access to the photo, using Apple's own <a href="https://support.apple.com/guide/iphone/undo-and-revert-photo-edits-iph2413db0ab/ios" target="_blank" rel="noopener">"Revert to Original"</a> feature — no special software required, just the Edit screen. That makes Markup fine for casual annotation, but not something to rely on when the box is covering information you actually need hidden. See <a href="/redactoffline-vs-apple-markup/">RedactOffline vs Apple Markup</a> for a direct comparison.</p>
 
     <h2>Which redaction style should I actually pick?</h2>
-    <p>Solid fill for anything that matters — card numbers, ID numbers, addresses, full names attached to sensitive content. Blur and pixelate are flattened into the image too, so they can't be casually reverted the way Markup's black box can, but they're not equivalent to solid fill: pixel-level blur and pixelation are, in principle, reversible with the right tools, and text is an easier target for that kind of attack than most photos. The full explanation is on <a href="/why-blurred-screenshots-can-be-unredacted/">why blurred screenshots can be unredacted</a>.</p>
+    <p>Solid fill for anything that matters — card numbers, ID numbers, addresses, full names attached to sensitive content. Blur and pixelate are flattened into the image too, so they can't be casually reverted the way Markup's black box can, but they're not equivalent to solid fill: pixel-level blur and pixelation are, in principle, reversible with the right tools, and text is an easier target for that kind of attack than most photos. The full explanation is on <a href="/why-blurred-screenshots-can-be-unredacted/">why blurred screenshots can be unredacted</a>. Worth knowing before you weigh the purchase: solid fill is the free style, and it's the one to use when it matters.</p>
 
     <h2>Do I need an internet connection to redact a screenshot?</h2>
     <p>No. Detection and redaction both run on the device using Apple's Vision framework — see <a href="/how-it-works/">how it works</a>. RedactOffline has no network code for this process; the screenshot never leaves your iPhone.</p>
@@ -129,34 +129,23 @@
       </ul>
     </div>
 
-    <div class="related">
-      <h2>Read next</h2>
-      <ul>
-        <li><a href="/why-blurred-screenshots-can-be-unredacted/">Why blurred screenshots can be unredacted</a></li>
-        <li><a href="/redactoffline-vs-apple-markup/">RedactOffline vs Apple Markup</a></li>
-        <li><a href="/how-it-works/">How it works</a></li>
-      </ul>
-    </div>
   </div>
 </main>
 
 <footer class="site">
   <div class="wrap">
-    <nav>
-      <a href="/">Home</a>
-      <a href="/how-it-works/">How it works</a>
-      <a href="/why-blurred-screenshots-can-be-unredacted/">Why blurred screenshots can be unredacted</a>
-      <a href="/how-to-remove-personal-information-from-a-screenshot-on-iphone/">Redact a screenshot on iPhone</a>
-      <a href="/before-you-paste-a-screenshot-into-chatgpt/">Before you paste into ChatGPT</a>
-      <a href="/alternatives/">Alternatives</a>
-      <a href="/redactoffline-vs-apple-markup/">vs Apple Markup</a>
-      <a href="/redactoffline-vs-signal/">vs Signal</a>
-      <a href="/redactoffline-vs-redact/">vs Redact</a>
-      <a href="/faq/">FAQ</a>
-      <a href="/privacy/">Privacy</a>
-      <a href="/support/">Support</a>
-    </nav>
-    <p>RedactOffline is published by Timur Mustafin. Support: <a href="mailto:timur@mustafin.dev">timur@mustafin.dev</a>.</p>
+    <div class="footer-top">
+      <nav>
+        <a href="/how-it-works/">How it works</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/about/">About</a>
+        <a href="/changelog/">Changelog</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/support/">Support</a>
+      </nav>
+      <a class="btn-secondary" href="/download/">Get RedactOffline &rarr;</a>
+    </div>
+    <p>Published by Timur Mustafin. <a href="mailto:timur@mustafin.dev">timur@mustafin.dev</a>. Last updated <span class="last-updated">August 6, 2026</span>.</p>
   </div>
 </footer>
 </body>

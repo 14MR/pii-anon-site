@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About RedactOffline — who builds it</title>
+<meta name="description" content="RedactOffline is built and published by Timur Mustafin, a single named developer. Who is accountable for the privacy claims, and why the app exists.">
+<link rel="canonical" href="https://redactoffline.app/about/">
+<link rel="preload" href="/assets/fonts/archivo-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RedactOffline">
+<meta property="og:title" content="About RedactOffline — who builds it">
+<meta property="og:description" content="RedactOffline is built and published by Timur Mustafin, a single named developer. Who is accountable for the privacy claims, and why the app exists.">
+<meta property="og:url" content="https://redactoffline.app/about/">
+<meta property="og:image" content="https://redactoffline.app/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="About RedactOffline — who builds it">
+<meta name="twitter:description" content="RedactOffline is built and published by Timur Mustafin, a single named developer.">
+<meta name="twitter:image" content="https://redactoffline.app/assets/img/og-image.png">
+<script type="application/ld+json">
+{ "@context": "https://schema.org", "@type": "WebSite", "name": "RedactOffline", "url": "https://redactoffline.app/" }
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "RedactOffline",
+  "url": "https://redactoffline.app/",
+  "email": "mailto:timur@mustafin.dev",
+  "founder": { "@type": "Person", "name": "Timur Mustafin" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Timur Mustafin",
+  "url": "https://redactoffline.app/about/",
+  "email": "mailto:timur@mustafin.dev",
+  "jobTitle": "Developer",
+  "worksFor": { "@type": "Organization", "name": "RedactOffline" }
+}
+</script>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="/">RedactOffline</a>
+    <nav class="primary">
+      <a href="/how-it-works/">How it works</a>
+      <a href="/why-blurred-screenshots-can-be-unredacted/">Why blur fails</a>
+      <a href="/alternatives/">Alternatives</a>
+      <a href="/faq/">FAQ</a>
+      <a href="/support/">Support</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap narrow prose">
+    <h1>About</h1>
+    <p class="byline">Last updated: <span class="last-updated">August 6, 2026</span></p>
+
+    <p class="lede">RedactOffline is built and published by one person, Timur Mustafin. There is no company behind it, no investor, and no team — which matters mainly because it means there is a named individual answerable for every claim on this site.</p>
+
+    <h2>Why a named person is the point</h2>
+    <p>A privacy tool asks you to believe something you can't easily check: that the thing you handed your photos to didn't keep them. Most apps answer that with a policy page and a support address that goes nowhere. The honest version is a name, a working email, and claims specific enough to be caught out if they were false — which is why this site says <em>Luhn</em> and <em>mod-97</em> and <em>iOS 26</em> rather than &ldquo;bank-grade&rdquo; and &ldquo;AI-powered&rdquo;.</p>
+    <p>The claims worth holding to account are on <a href="/privacy/">the privacy policy</a> and, in checkable form, on <a href="/">the home page</a>: airplane mode changes nothing about how the app behaves, the App Store privacy label declares no collection, and StoreKit is the only network-capable path in the binary.</p>
+
+    <h2>Why the app exists</h2>
+    <p>Screenshots leak more than people expect, and the tools already on the phone don't help much. Markup will draw a black box, but it finds nothing for you, so whatever you failed to notice stays in the picture — and an image edited in Photos keeps a recoverable original. Meanwhile the habit of pasting screenshots into chat products has made the problem routine rather than occasional.</p>
+    <p>So: something that reads the image, tells you what it found and what type it is, and destroys those pixels on export. On the device, because a redaction tool that uploads your unredacted photo to do its work has an obvious problem.</p>
+
+    <h2>What it deliberately isn't</h2>
+    <p>It doesn't do faces, PDFs, video, Android, iPad, or desktop. Those aren't roadmap items being coy — they're out of scope, and <a href="/alternatives/">the alternatives page</a> names better tools for each of them rather than pretending otherwise.</p>
+
+    <h2>Contact</h2>
+    <p>Bug reports, corrections to anything factually wrong on this site, and questions about how the detection works all go to the same place: <a href="mailto:timur@mustafin.dev">timur@mustafin.dev</a>. Corrections are the most welcome of the three. <a href="/support/">Support</a> has the common questions already answered.</p>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="footer-top">
+      <nav>
+        <a href="/how-it-works/">How it works</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/about/">About</a>
+        <a href="/changelog/">Changelog</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/support/">Support</a>
+      </nav>
+      <a class="btn-secondary" href="/download/">Get RedactOffline &rarr;</a>
+    </div>
+    <p>Published by Timur Mustafin. <a href="mailto:timur@mustafin.dev">timur@mustafin.dev</a>. Last updated <span class="last-updated">August 6, 2026</span>.</p>
+  </div>
+</footer>
+</body>
+</html>

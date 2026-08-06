@@ -6,6 +6,7 @@
 <title>RedactOffline vs Redact — Censor & Blur Photos</title>
 <meta name="description" content="Both apps auto-detect and flatten redactions on-device. Here's how RedactOffline compares to Redact — Censor & Blur Photos.">
 <link rel="canonical" href="https://redactoffline.app/redactoffline-vs-redact/">
+<link rel="preload" href="/assets/fonts/archivo-latin-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/style.css">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="RedactOffline">
@@ -13,7 +14,7 @@
 <meta property="og:description" content="Both apps auto-detect and flatten redactions on-device. Here's how RedactOffline compares to Redact — Censor & Blur Photos.">
 <meta property="og:url" content="https://redactoffline.app/redactoffline-vs-redact/">
 <meta property="og:image" content="https://redactoffline.app/assets/img/og-image.png">
-<meta property="og:image:alt" content="RedactOffline wordmark next to a mock screenshot with two lines of text redacted with a solid blue bar.">
+<meta property="og:image:alt" content="RedactOffline wordmark next to a mock screenshot with two lines of text redacted with a solid black bar.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="RedactOffline vs Redact — Censor & Blur Photos">
 <meta name="twitter:description" content="Both apps auto-detect and flatten redactions on-device. Here's how RedactOffline compares to Redact — Censor & Blur Photos.">
@@ -22,7 +23,7 @@
 { "@context": "https://schema.org", "@type": "WebSite", "name": "RedactOffline", "url": "https://redactoffline.app/" }
 </script>
 <script type="application/ld+json">
-{ "@context": "https://schema.org", "@type": "Person", "name": "Timur Mustafin", "url": "https://redactoffline.app/", "email": "mailto:timur@mustafin.dev" }
+{ "@context": "https://schema.org", "@type": "Person", "name": "Timur Mustafin", "url": "https://redactoffline.app/about/", "email": "mailto:timur@mustafin.dev" }
 </script>
 <script type="application/ld+json">
 {
@@ -41,20 +42,19 @@
 <body>
 <header class="site">
   <div class="wrap">
-    <a class="logo" href="/">RedactOffline</a>
+    <a class="brand" href="/">RedactOffline</a>
     <nav class="primary">
       <a href="/how-it-works/">How it works</a>
       <a href="/why-blurred-screenshots-can-be-unredacted/">Why blur fails</a>
       <a href="/alternatives/">Alternatives</a>
       <a href="/faq/">FAQ</a>
-      <a href="/privacy/">Privacy</a>
       <a href="/support/">Support</a>
     </nav>
   </div>
 </header>
 
 <main>
-  <div class="wrap">
+  <div class="wrap narrow prose">
     <h1>RedactOffline vs Redact — Censor &amp; Blur Photos</h1>
     <p class="byline">Last updated: <span class="last-updated">August 6, 2026</span></p>
     <p class="lede">Redact — Censor &amp; Blur Photos is the closest direct competitor to RedactOffline: another iOS app that automatically detects sensitive text and flattens the redaction into the exported file, entirely on-device, according to its App Store listing. The two are more similar than different. The details below come from Redact's public App Store listing rather than hands-on testing — verify current specifics there before choosing between them.</p>
@@ -66,7 +66,7 @@
       <tbody>
         <tr><td>Detection engine</td><td>Apple Vision (<code>VNRecognizeTextRequest</code>) plus an on-device classifier</td><td>On-device AI, per its listing</td></tr>
         <tr><td>Detected categories</td><td>Email, phone, address, name, link, credit card (Luhn), IBAN (mod-97), MRZ, custom terms</td><td>SSNs, emails, phone numbers, names, dates, addresses, license plates, per its listing</td></tr>
-        <tr><td>Redaction styles</td><td>Solid fill, blur, pixelate</td><td>Not independently confirmed — check current listing</td></tr>
+        <tr><td>Redaction styles</td><td>Solid fill free; blur and pixelate with the one-time purchase</td><td>Not independently confirmed — check current listing</td></tr>
         <tr><td>Export</td><td>Flattened image via <code>CIContext.createCGImage</code></td><td>Flattened JPEGs or PDFs, per its listing</td></tr>
         <tr><td>PDF support</td><td>No</td><td>Yes, per its listing</td></tr>
         <tr><td>Platforms</td><td>iPhone, iOS 16+</td><td>iOS / iPadOS, per its listing</td></tr>
@@ -75,20 +75,20 @@
     </table>
     </div>
 
-    <h2>Where might Redact be the better fit?</h2>
+    <h2>Where Redact may be the better fit</h2>
     <p>If you regularly need to redact PDF documents rather than photos, Redact's listing claims PDF export support, which RedactOffline does not have — RedactOffline works on images only. Its detected-category list also includes license plates and dates, which fall outside RedactOffline's category set. If either of those matters more to you than the specific typed-validation categories below, it's worth evaluating directly.</p>
 
-    <h2>Where does RedactOffline differ?</h2>
+    <h2>Where this app differs</h2>
     <p>RedactOffline validates two categories with a checksum rather than pattern-matching alone: credit card numbers against the Luhn algorithm, and IBANs against the mod-97 check defined in the IBAN standard, which should reduce false positives on those specific fields. It also reads passport and ID machine-readable zones (MRZ) as a distinct category, and lets you add custom terms — a name or project codename — matched exactly on every photo. See <a href="/how-it-works/">how it works</a> for the detection pipeline in detail, and <a href="/why-blurred-screenshots-can-be-unredacted/">why blurred screenshots can be unredacted</a> for the honest limits of any flattened-blur approach, which applies to both apps' blur and pixelate styles equally.</p>
 
-    <h2>When should I use Redact instead of RedactOffline?</h2>
+    <h2>When Redact is the better choice</h2>
     <ul>
       <li>You need to redact PDF documents, not just photos.</li>
       <li>You specifically need license plate or date detection.</li>
       <li>You're on iPad, where its listing indicates support and RedactOffline has none.</li>
     </ul>
 
-    <h2>How do the two compare on privacy?</h2>
+    <h2>How the two compare on privacy</h2>
     <p>Both describe themselves as on-device with no server component, which — if accurate for both — puts them ahead of any redaction tool that requires an upload. RedactOffline's specific claims are independently verifiable: zero network calls in the codebase, a <code>PrivacyInfo.xcprivacy</code> file declaring no tracking and no collected data types, and the only network-capable code path being StoreKit for the one-time purchase. We can't make the equivalent verified claim about Redact's internals, since it isn't RedactOffline's codebase — its "no servers or cloud" description comes from its own listing, not from anything we've inspected directly.</p>
 
     <div class="limits">
@@ -99,34 +99,23 @@
       </ul>
     </div>
 
-    <div class="related">
-      <h2>Read next</h2>
-      <ul>
-        <li><a href="/alternatives/">Full alternatives comparison</a></li>
-        <li><a href="/how-it-works/">How it works</a></li>
-        <li><a href="/why-blurred-screenshots-can-be-unredacted/">Why blurred screenshots can be unredacted</a></li>
-      </ul>
-    </div>
   </div>
 </main>
 
 <footer class="site">
   <div class="wrap">
-    <nav>
-      <a href="/">Home</a>
-      <a href="/how-it-works/">How it works</a>
-      <a href="/why-blurred-screenshots-can-be-unredacted/">Why blurred screenshots can be unredacted</a>
-      <a href="/how-to-remove-personal-information-from-a-screenshot-on-iphone/">Redact a screenshot on iPhone</a>
-      <a href="/before-you-paste-a-screenshot-into-chatgpt/">Before you paste into ChatGPT</a>
-      <a href="/alternatives/">Alternatives</a>
-      <a href="/redactoffline-vs-apple-markup/">vs Apple Markup</a>
-      <a href="/redactoffline-vs-signal/">vs Signal</a>
-      <a href="/redactoffline-vs-redact/">vs Redact</a>
-      <a href="/faq/">FAQ</a>
-      <a href="/privacy/">Privacy</a>
-      <a href="/support/">Support</a>
-    </nav>
-    <p>RedactOffline is published by Timur Mustafin. Support: <a href="mailto:timur@mustafin.dev">timur@mustafin.dev</a>.</p>
+    <div class="footer-top">
+      <nav>
+        <a href="/how-it-works/">How it works</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/about/">About</a>
+        <a href="/changelog/">Changelog</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/support/">Support</a>
+      </nav>
+      <a class="btn-secondary" href="/download/">Get RedactOffline &rarr;</a>
+    </div>
+    <p>Published by Timur Mustafin. <a href="mailto:timur@mustafin.dev">timur@mustafin.dev</a>. Last updated <span class="last-updated">August 6, 2026</span>.</p>
   </div>
 </footer>
 </body>

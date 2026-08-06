@@ -6,6 +6,7 @@
 <title>RedactOffline FAQ</title>
 <meta name="description" content="Direct answers about detection, redaction styles, metadata, pricing, and platform support for RedactOffline.">
 <link rel="canonical" href="https://redactoffline.app/faq/">
+<link rel="preload" href="/assets/fonts/archivo-latin-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/style.css">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="RedactOffline">
@@ -13,7 +14,7 @@
 <meta property="og:description" content="Direct answers about detection, redaction styles, metadata, pricing, and platform support for RedactOffline.">
 <meta property="og:url" content="https://redactoffline.app/faq/">
 <meta property="og:image" content="https://redactoffline.app/assets/img/og-image.png">
-<meta property="og:image:alt" content="RedactOffline wordmark next to a mock screenshot with two lines of text redacted with a solid blue bar.">
+<meta property="og:image:alt" content="RedactOffline wordmark next to a mock screenshot with two lines of text redacted with a solid black bar.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="RedactOffline FAQ">
 <meta name="twitter:description" content="Direct answers about detection, redaction styles, metadata, pricing, and platform support for RedactOffline.">
@@ -22,7 +23,7 @@
 { "@context": "https://schema.org", "@type": "WebSite", "name": "RedactOffline", "url": "https://redactoffline.app/" }
 </script>
 <script type="application/ld+json">
-{ "@context": "https://schema.org", "@type": "Person", "name": "Timur Mustafin", "url": "https://redactoffline.app/", "email": "mailto:timur@mustafin.dev" }
+{ "@context": "https://schema.org", "@type": "Person", "name": "Timur Mustafin", "url": "https://redactoffline.app/about/", "email": "mailto:timur@mustafin.dev" }
 </script>
 <script type="application/ld+json">
 {
@@ -64,7 +65,7 @@
     {
       "@type": "Question",
       "name": "What is the difference between solid fill, blur, and pixelate?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Solid fill replaces the selected region with a single flat color, permanently discarding the pixel data underneath. Blur and pixelate apply a filtered version of the image over the region instead, which obscures it visually but preserves more of the underlying structure than solid fill does." }
+      "acceptedAnswer": { "@type": "Answer", "text": "Solid fill replaces the selected region with a single flat color, permanently discarding the pixel data underneath. Blur and pixelate apply a filtered version of the image over the region instead, which obscures it visually but preserves more of the underlying structure than solid fill does. Solid fill is included free; blur and pixelate are unlocked by the one-time purchase." }
     },
     {
       "@type": "Question",
@@ -99,7 +100,7 @@
     {
       "@type": "Question",
       "name": "How much does RedactOffline cost?",
-      "acceptedAnswer": { "@type": "Answer", "text": "RedactOffline is free to download and includes 10 lifetime redacted exports. A one-time $6.99 in-app purchase removes the export limit; there is no subscription." }
+      "acceptedAnswer": { "@type": "Answer", "text": "Free to download. The free version includes automatic detection, custom terms, batch import, the Share Extension, solid-fill redaction, and 10 redacted exports over the lifetime of the install. A one-time $6.99 in-app purchase unlocks the blur and pixelate styles and removes the export limit. There is no subscription. Note that solid fill, the style recommended for anything sensitive, is the free one." }
     },
     {
       "@type": "Question",
@@ -113,20 +114,19 @@
 <body>
 <header class="site">
   <div class="wrap">
-    <a class="logo" href="/">RedactOffline</a>
+    <a class="brand" href="/">RedactOffline</a>
     <nav class="primary">
       <a href="/how-it-works/">How it works</a>
       <a href="/why-blurred-screenshots-can-be-unredacted/">Why blur fails</a>
       <a href="/alternatives/">Alternatives</a>
-      <a href="/faq/">FAQ</a>
-      <a href="/privacy/">Privacy</a>
+      <a href="/faq/" aria-current="page">FAQ</a>
       <a href="/support/">Support</a>
     </nav>
   </div>
 </header>
 
 <main>
-  <div class="wrap">
+  <div class="wrap narrow prose">
     <h1>Frequently asked questions</h1>
     <p class="byline">Last updated: <span class="last-updated">August 6, 2026</span></p>
     <p class="lede">Direct answers about how RedactOffline detects text, what it does and doesn't redact, what happens to the original photo, and what it costs.</p>
@@ -150,7 +150,7 @@
     <p>Yes. You can add specific terms — a name, a project codename, an account number — and RedactOffline will look for exact matches on every photo you open.</p>
 
     <h2>What is the difference between solid fill, blur, and pixelate?</h2>
-    <p>Solid fill replaces the selected region with a single flat color, permanently discarding the pixel data underneath. Blur and pixelate apply a filtered version of the image over the region instead, which obscures it visually but preserves more of the underlying structure than solid fill does.</p>
+    <p>Solid fill replaces the selected region with a single flat color, permanently discarding the pixel data underneath. Blur and pixelate apply a filtered version of the image over the region instead, which obscures it visually but preserves more of the underlying structure than solid fill does. Solid fill is included free; blur and pixelate are unlocked by the one-time purchase.</p>
 
     <h2>Is a blurred region as safe as a solid-filled one?</h2>
     <p>No. Blur and pixelate are flattened into the exported image so they cannot be casually reverted, but pixel-level blur and pixelation are, in principle, reversible with the right tools, and published research has demonstrated attacks against both. Use solid fill for anything that actually matters.</p>
@@ -172,40 +172,29 @@
     <p>Automatic language detection covers English (en-US) and German (de-DE) by default. Dutch (nl-NL) is added at runtime if the device has the Dutch Vision model installed.</p>
 
     <h2>How much does RedactOffline cost?</h2>
-    <p>RedactOffline is free to download and includes 10 lifetime redacted exports. A one-time $6.99 in-app purchase removes the export limit; there is no subscription.</p>
+    <p>Free to download. The free version includes automatic detection, custom terms, batch import, the Share Extension, solid-fill redaction, and 10 redacted exports over the lifetime of the install. A one-time $6.99 in-app purchase unlocks the blur and pixelate styles and removes the export limit. There is no subscription. Note that solid fill — the style recommended for anything sensitive — is the free one.</p>
 
     <h2>Can RedactOffline redact PDFs or videos?</h2>
     <p>No. RedactOffline works on photos and screenshots only — there is no PDF support and no video support.</p>
     <p class="muted">See <a href="/alternatives/">alternatives</a> for tools that handle PDFs or video.</p>
 
-    <div class="related">
-      <h2>Read next</h2>
-      <ul>
-        <li><a href="/how-it-works/">How it works</a></li>
-        <li><a href="/why-blurred-screenshots-can-be-unredacted/">Why blurred screenshots can be unredacted</a></li>
-        <li><a href="/how-to-remove-personal-information-from-a-screenshot-on-iphone/">How to redact a screenshot on iPhone</a></li>
-      </ul>
-    </div>
   </div>
 </main>
 
 <footer class="site">
   <div class="wrap">
-    <nav>
-      <a href="/">Home</a>
-      <a href="/how-it-works/">How it works</a>
-      <a href="/why-blurred-screenshots-can-be-unredacted/">Why blurred screenshots can be unredacted</a>
-      <a href="/how-to-remove-personal-information-from-a-screenshot-on-iphone/">Redact a screenshot on iPhone</a>
-      <a href="/before-you-paste-a-screenshot-into-chatgpt/">Before you paste into ChatGPT</a>
-      <a href="/alternatives/">Alternatives</a>
-      <a href="/redactoffline-vs-apple-markup/">vs Apple Markup</a>
-      <a href="/redactoffline-vs-signal/">vs Signal</a>
-      <a href="/redactoffline-vs-redact/">vs Redact</a>
-      <a href="/faq/">FAQ</a>
-      <a href="/privacy/">Privacy</a>
-      <a href="/support/">Support</a>
-    </nav>
-    <p>RedactOffline is published by Timur Mustafin. Support: <a href="mailto:timur@mustafin.dev">timur@mustafin.dev</a>.</p>
+    <div class="footer-top">
+      <nav>
+        <a href="/how-it-works/">How it works</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/about/">About</a>
+        <a href="/changelog/">Changelog</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/support/">Support</a>
+      </nav>
+      <a class="btn-secondary" href="/download/">Get RedactOffline &rarr;</a>
+    </div>
+    <p>Published by Timur Mustafin. <a href="mailto:timur@mustafin.dev">timur@mustafin.dev</a>. Last updated <span class="last-updated">August 6, 2026</span>.</p>
   </div>
 </footer>
 </body>
