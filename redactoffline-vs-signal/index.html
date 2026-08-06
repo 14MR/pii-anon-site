@@ -6,6 +6,7 @@
 <title>RedactOffline vs Signal's Blur Tool</title>
 <meta name="description" content="Signal blurs faces before you send a message. RedactOffline detects and redacts text in any photo. Different jobs — here's when to use each.">
 <link rel="canonical" href="https://redactoffline.app/redactoffline-vs-signal/">
+<link rel="preload" href="/assets/fonts/archivo-latin-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/style.css">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="RedactOffline">
@@ -13,7 +14,7 @@
 <meta property="og:description" content="Signal blurs faces before you send a message. RedactOffline detects and redacts text in any photo. Different jobs — here's when to use each.">
 <meta property="og:url" content="https://redactoffline.app/redactoffline-vs-signal/">
 <meta property="og:image" content="https://redactoffline.app/assets/img/og-image.png">
-<meta property="og:image:alt" content="RedactOffline wordmark next to a mock screenshot with two lines of text redacted with a solid blue bar.">
+<meta property="og:image:alt" content="RedactOffline wordmark next to a mock screenshot with two lines of text redacted with a solid black bar.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="RedactOffline vs Signal's Blur Tool">
 <meta name="twitter:description" content="Signal blurs faces before you send a message. RedactOffline detects and redacts text in any photo. Different jobs — here's when to use each.">
@@ -22,7 +23,7 @@
 { "@context": "https://schema.org", "@type": "WebSite", "name": "RedactOffline", "url": "https://redactoffline.app/" }
 </script>
 <script type="application/ld+json">
-{ "@context": "https://schema.org", "@type": "Person", "name": "Timur Mustafin", "url": "https://redactoffline.app/", "email": "mailto:timur@mustafin.dev" }
+{ "@context": "https://schema.org", "@type": "Person", "name": "Timur Mustafin", "url": "https://redactoffline.app/about/", "email": "mailto:timur@mustafin.dev" }
 </script>
 <script type="application/ld+json">
 {
@@ -41,20 +42,19 @@
 <body>
 <header class="site">
   <div class="wrap">
-    <a class="logo" href="/">RedactOffline</a>
+    <a class="brand" href="/"><img src="/assets/img/logo.png" alt="RedactOffline" width="941" height="524"></a>
     <nav class="primary">
       <a href="/how-it-works/">How it works</a>
       <a href="/why-blurred-screenshots-can-be-unredacted/">Why blur fails</a>
       <a href="/alternatives/">Alternatives</a>
       <a href="/faq/">FAQ</a>
-      <a href="/privacy/">Privacy</a>
       <a href="/support/">Support</a>
     </nav>
   </div>
 </header>
 
 <main>
-  <div class="wrap">
+  <div class="wrap narrow prose">
     <h1>RedactOffline vs Signal's blur tool</h1>
     <p class="byline">Last updated: <span class="last-updated">August 6, 2026</span></p>
     <p class="lede">Signal's image editor includes an automatic <a href="https://signal.org/blog/blur-tools/" target="_blank" rel="noopener">face-blurring tool</a>, plus a manual blur brush, aimed at protecting identities in photos before you send them, on both iOS and Android. RedactOffline does the opposite job: it finds and redacts text — phone numbers, addresses, card numbers — and has no face detection at all. They solve different problems and are worth using together, not as substitutes for each other.</p>
@@ -68,18 +68,18 @@
         <tr><td>Face redaction</td><td>No</td><td>Yes, automatic</td></tr>
         <tr><td>Platforms</td><td>iPhone, iOS 16+</td><td>iOS, Android</td></tr>
         <tr><td>Use case</td><td>Redacting a photo or screenshot to save or share anywhere</td><td>Blurring faces in a photo you're about to send inside Signal</td></tr>
-        <tr><td>Price</td><td>Free, 10 lifetime exports; $6.99 one-time for unlimited</td><td>Free</td></tr>
+        <tr><td>Price</td><td>Free with solid fill and 10 lifetime exports; $6.99 one-time adds blur, pixelate, and unlimited exports</td><td>Free</td></tr>
       </tbody>
     </table>
     </div>
 
-    <h2>What does Signal's blur tool do well?</h2>
+    <h2>What Signal's blur tool does well</h2>
     <p>It's built specifically for a real, common need: protecting the identity of people in a photo, especially at protests or other situations where a face is the sensitive part of the image, not the surrounding text. It runs locally on the device and works automatically — it detects faces and blurs them without you having to select anything, though you can also draw a manual blur over any other area, like a license plate or a road sign.</p>
 
-    <h2>Where does it fall short if what you need is text redaction?</h2>
+    <h2>Where it falls short on text</h2>
     <p>It doesn't look for text at all. Signal's tool has no concept of a phone number, an address, or a credit card number — it detects faces and lets you manually blur anything else, but there's no automatic classification of sensitive text the way RedactOffline's on-device classifier provides. If the thing you need hidden in a screenshot is a name in a chat log or an account number in a spreadsheet, Signal's blur tool isn't built to find it for you.</p>
 
-    <h2>When should I use Signal instead of RedactOffline?</h2>
+    <h2>When Signal is the better choice</h2>
     <ul>
       <li>The sensitive part of the photo is a face, not text.</li>
       <li>You're on Android, where RedactOffline isn't available.</li>
@@ -87,8 +87,8 @@
     </ul>
     <p>For text — the case RedactOffline is built for — see <a href="/how-to-remove-personal-information-from-a-screenshot-on-iphone/">how to redact a screenshot on iPhone</a>. For a photo with both a face and sensitive text in it, redact the text in RedactOffline and blur the face separately; see <a href="/alternatives/">alternatives</a> for more on combining tools.</p>
 
-    <h2>Can I use both on the same photo?</h2>
-    <p>Yes — they don't overlap, so there's no conflict in using both. A practical order: redact any sensitive text in RedactOffline first, export the result, then open that exported image in Signal's editor if you also need to blur a face before sending it. Doing it in that order means the face-blur step operates on an image that's already had its sensitive text permanently removed, rather than risking a workflow where an unredacted original gets shared through a different path along the way.</p>
+    <h2>Using both on the same photo</h2>
+    <p>They don't overlap, so there's no conflict in using both. A practical order: redact any sensitive text in RedactOffline first, export the result, then open that exported image in Signal's editor if you also need to blur a face before sending it. Doing it in that order means the face-blur step operates on an image that's already had its sensitive text permanently removed, rather than risking a workflow where an unredacted original gets shared through a different path along the way.</p>
 
     <div class="limits">
       <h2>Limitations</h2>
@@ -98,34 +98,23 @@
       </ul>
     </div>
 
-    <div class="related">
-      <h2>Read next</h2>
-      <ul>
-        <li><a href="/alternatives/">Full alternatives comparison</a></li>
-        <li><a href="/redactoffline-vs-apple-markup/">RedactOffline vs Apple Markup</a></li>
-        <li><a href="/how-it-works/">How it works</a></li>
-      </ul>
-    </div>
   </div>
 </main>
 
 <footer class="site">
   <div class="wrap">
-    <nav>
-      <a href="/">Home</a>
-      <a href="/how-it-works/">How it works</a>
-      <a href="/why-blurred-screenshots-can-be-unredacted/">Why blurred screenshots can be unredacted</a>
-      <a href="/how-to-remove-personal-information-from-a-screenshot-on-iphone/">Redact a screenshot on iPhone</a>
-      <a href="/before-you-paste-a-screenshot-into-chatgpt/">Before you paste into ChatGPT</a>
-      <a href="/alternatives/">Alternatives</a>
-      <a href="/redactoffline-vs-apple-markup/">vs Apple Markup</a>
-      <a href="/redactoffline-vs-signal/">vs Signal</a>
-      <a href="/redactoffline-vs-redact/">vs Redact</a>
-      <a href="/faq/">FAQ</a>
-      <a href="/privacy/">Privacy</a>
-      <a href="/support/">Support</a>
-    </nav>
-    <p>RedactOffline is published by Timur Mustafin. Support: <a href="mailto:timur@mustafin.dev">timur@mustafin.dev</a>.</p>
+    <div class="footer-top">
+      <nav>
+        <a href="/how-it-works/">How it works</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/about/">About</a>
+        <a href="/changelog/">Changelog</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/support/">Support</a>
+      </nav>
+      <a class="btn-secondary" href="/download/">Get RedactOffline &rarr;</a>
+    </div>
+    <p>Published by Timur Mustafin. <a href="mailto:timur@mustafin.dev">timur@mustafin.dev</a>. Last updated <span class="last-updated">August 6, 2026</span>.</p>
   </div>
 </footer>
 </body>

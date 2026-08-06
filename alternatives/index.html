@@ -6,6 +6,7 @@
 <title>RedactOffline Alternatives — Honest Comparison</title>
 <meta name="description" content="How RedactOffline compares to Apple Markup, Signal's blur tool, and Redact — and when a different tool is actually the right call.">
 <link rel="canonical" href="https://redactoffline.app/alternatives/">
+<link rel="preload" href="/assets/fonts/archivo-latin-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/style.css">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="RedactOffline">
@@ -13,7 +14,7 @@
 <meta property="og:description" content="How RedactOffline compares to Apple Markup, Signal's blur tool, and Redact — and when a different tool is actually the right call.">
 <meta property="og:url" content="https://redactoffline.app/alternatives/">
 <meta property="og:image" content="https://redactoffline.app/assets/img/og-image.png">
-<meta property="og:image:alt" content="RedactOffline wordmark next to a mock screenshot with two lines of text redacted with a solid blue bar.">
+<meta property="og:image:alt" content="RedactOffline wordmark next to a mock screenshot with two lines of text redacted with a solid black bar.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="RedactOffline Alternatives — Honest Comparison">
 <meta name="twitter:description" content="How RedactOffline compares to Apple Markup, Signal's blur tool, and Redact — and when a different tool is actually the right call.">
@@ -22,7 +23,7 @@
 { "@context": "https://schema.org", "@type": "WebSite", "name": "RedactOffline", "url": "https://redactoffline.app/" }
 </script>
 <script type="application/ld+json">
-{ "@context": "https://schema.org", "@type": "Person", "name": "Timur Mustafin", "url": "https://redactoffline.app/", "email": "mailto:timur@mustafin.dev" }
+{ "@context": "https://schema.org", "@type": "Person", "name": "Timur Mustafin", "url": "https://redactoffline.app/about/", "email": "mailto:timur@mustafin.dev" }
 </script>
 <script type="application/ld+json">
 {
@@ -41,20 +42,19 @@
 <body>
 <header class="site">
   <div class="wrap">
-    <a class="logo" href="/">RedactOffline</a>
+    <a class="brand" href="/"><img src="/assets/img/logo.png" alt="RedactOffline" width="941" height="524"></a>
     <nav class="primary">
       <a href="/how-it-works/">How it works</a>
       <a href="/why-blurred-screenshots-can-be-unredacted/">Why blur fails</a>
-      <a href="/alternatives/">Alternatives</a>
+      <a href="/alternatives/" aria-current="page">Alternatives</a>
       <a href="/faq/">FAQ</a>
-      <a href="/privacy/">Privacy</a>
       <a href="/support/">Support</a>
     </nav>
   </div>
 </header>
 
 <main>
-  <div class="wrap">
+  <div class="wrap narrow prose">
     <h1>RedactOffline alternatives — an honest comparison</h1>
     <p class="byline">Last updated: <span class="last-updated">August 6, 2026</span></p>
     <p class="lede">RedactOffline is an iPhone-only text redaction app: no face blurring, no PDF or video support, no Android or desktop version. If you need any of those, a different tool is the right answer, not this one. Below is how it compares to Apple's built-in Markup, Signal's blur tool, and Redact — Censor &amp; Blur Photos, followed by specific cases where you should use something else entirely.</p>
@@ -70,7 +70,7 @@
       </ul>
     </div>
 
-    <h2>How does RedactOffline compare?</h2>
+    <h2>Side by side with the three closest tools</h2>
     <div class="table-scroll">
     <table>
       <caption>Comparison as of August 2026. Verify current pricing and features on each app's own listing before relying on this table.</caption>
@@ -83,9 +83,9 @@
           <td>iPhone, iOS 16+</td>
           <td>Yes — typed categories (email, phone, address, name, card, IBAN, MRZ, custom terms)</td>
           <td>No</td>
-          <td>Destructive flatten (solid, blur, or pixelate)</td>
+          <td>Destructive flatten (solid fill free; blur and pixelate with the one-time purchase)</td>
           <td>Neither</td>
-          <td>Free, 10 lifetime exports; $6.99 one-time for unlimited</td>
+          <td>Free with solid fill and 10 lifetime exports; $6.99 one-time adds blur, pixelate, and unlimited exports</td>
         </tr>
         <tr>
           <td>Apple Markup</td>
@@ -119,10 +119,10 @@
     </div>
     <p>Direct comparisons: <a href="/redactoffline-vs-apple-markup/">RedactOffline vs Apple Markup</a>, <a href="/redactoffline-vs-signal/">RedactOffline vs Signal</a>, <a href="/redactoffline-vs-redact/">RedactOffline vs Redact</a>.</p>
 
-    <h2>Why compare against these three specifically?</h2>
+    <h2>Why these three and not the usual list</h2>
     <p>Apple Markup is what most iPhone owners already have open when they think about covering up part of a screenshot, so it's the default RedactOffline is really competing with, not other dedicated redaction apps. Signal represents a different category — a blur feature built into a messaging app, aimed at faces rather than text, and worth knowing about because people often reach for "blur" tools assuming they all do the same job. Redact — Censor &amp; Blur Photos is the closest direct competitor: another iOS app doing automatic on-device text detection and flattened export, so it's the most relevant apples-to-apples comparison rather than a straw man.</p>
 
-    <h2>When should I use something other than RedactOffline?</h2>
+    <h2>When to use something else</h2>
 
     <h3>You need to blur or hide faces</h3>
     <p>RedactOffline detects text only — it has no face detection. Signal's built-in blur tool automatically detects and blurs faces before you send a photo, on both iOS and Android, and is a reasonable option even if you're not otherwise using Signal to message the recipient. See <a href="https://signal.org/blog/blur-tools/" target="_blank" rel="noopener">Signal's own writeup</a> of the feature.</p>
@@ -147,34 +147,23 @@
       </ul>
     </div>
 
-    <div class="related">
-      <h2>Read next</h2>
-      <ul>
-        <li><a href="/redactoffline-vs-apple-markup/">RedactOffline vs Apple Markup</a></li>
-        <li><a href="/redactoffline-vs-signal/">RedactOffline vs Signal</a></li>
-        <li><a href="/redactoffline-vs-redact/">RedactOffline vs Redact</a></li>
-      </ul>
-    </div>
   </div>
 </main>
 
 <footer class="site">
   <div class="wrap">
-    <nav>
-      <a href="/">Home</a>
-      <a href="/how-it-works/">How it works</a>
-      <a href="/why-blurred-screenshots-can-be-unredacted/">Why blurred screenshots can be unredacted</a>
-      <a href="/how-to-remove-personal-information-from-a-screenshot-on-iphone/">Redact a screenshot on iPhone</a>
-      <a href="/before-you-paste-a-screenshot-into-chatgpt/">Before you paste into ChatGPT</a>
-      <a href="/alternatives/">Alternatives</a>
-      <a href="/redactoffline-vs-apple-markup/">vs Apple Markup</a>
-      <a href="/redactoffline-vs-signal/">vs Signal</a>
-      <a href="/redactoffline-vs-redact/">vs Redact</a>
-      <a href="/faq/">FAQ</a>
-      <a href="/privacy/">Privacy</a>
-      <a href="/support/">Support</a>
-    </nav>
-    <p>RedactOffline is published by Timur Mustafin. Support: <a href="mailto:timur@mustafin.dev">timur@mustafin.dev</a>.</p>
+    <div class="footer-top">
+      <nav>
+        <a href="/how-it-works/">How it works</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/about/">About</a>
+        <a href="/changelog/">Changelog</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/support/">Support</a>
+      </nav>
+      <a class="btn-secondary" href="/download/">Get RedactOffline &rarr;</a>
+    </div>
+    <p>Published by Timur Mustafin. <a href="mailto:timur@mustafin.dev">timur@mustafin.dev</a>. Last updated <span class="last-updated">August 6, 2026</span>.</p>
   </div>
 </footer>
 </body>

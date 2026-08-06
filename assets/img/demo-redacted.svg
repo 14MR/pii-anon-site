@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" width="720" height="480" role="img" aria-label="The same payment confirmation after export: the name, IBAN, email address and phone number are covered by solid black bars, while the amount and date remain readable.">
+  <rect width="720" height="480" fill="#FFFFFF"/>
+
+  <!-- window chrome -->
+  <rect x="0" y="0" width="720" height="56" fill="#F5F5F6"/>
+  <line x1="0" y1="56" x2="720" y2="56" stroke="#1C1C1F" stroke-opacity="0.16"/>
+  <circle cx="28" cy="28" r="6" fill="#1C1C1F" fill-opacity="0.16"/>
+  <circle cx="50" cy="28" r="6" fill="#1C1C1F" fill-opacity="0.16"/>
+  <circle cx="72" cy="28" r="6" fill="#1C1C1F" fill-opacity="0.16"/>
+  <text x="360" y="34" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#1C1C1F">Payment confirmation</text>
+
+  <!-- labels stay; the values are gone from the pixels -->
+  <text x="48" y="112" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#1C1C1F" fill-opacity="0.62">SENT TO</text>
+  <text x="48" y="204" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#1C1C1F" fill-opacity="0.62">IBAN</text>
+  <text x="48" y="294" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#1C1C1F" fill-opacity="0.62">RECEIPT SENT TO</text>
+  <text x="48" y="384" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#1C1C1F" fill-opacity="0.62">MOBILE</text>
+
+  <g fill="#1C1C1F">
+    <rect x="42" y="124" width="176" height="34"/>
+    <rect x="42" y="214" width="292" height="32"/>
+    <rect x="42" y="304" width="242" height="32"/>
+    <rect x="42" y="394" width="166" height="32"/>
+  </g>
+
+  <text x="672" y="146" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="600" fill="#1C1C1F">&#8364;1,240.00</text>
+  <text x="672" y="176" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#1C1C1F" fill-opacity="0.62">2 August</text>
+</svg>

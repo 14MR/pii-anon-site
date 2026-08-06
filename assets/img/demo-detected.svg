@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" width="720" height="480" role="img" aria-label="A synthetic payment confirmation screenshot with four regions outlined by the detector and labelled by type: name, IBAN, email, and phone number.">
+  <rect width="720" height="480" fill="#FFFFFF"/>
+
+  <!-- window chrome -->
+  <rect x="0" y="0" width="720" height="56" fill="#F5F5F6"/>
+  <line x1="0" y1="56" x2="720" y2="56" stroke="#1C1C1F" stroke-opacity="0.16"/>
+  <circle cx="28" cy="28" r="6" fill="#1C1C1F" fill-opacity="0.16"/>
+  <circle cx="50" cy="28" r="6" fill="#1C1C1F" fill-opacity="0.16"/>
+  <circle cx="72" cy="28" r="6" fill="#1C1C1F" fill-opacity="0.16"/>
+  <text x="360" y="34" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#1C1C1F">Payment confirmation</text>
+
+  <!-- body -->
+  <text x="48" y="112" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#1C1C1F" fill-opacity="0.62">SENT TO</text>
+  <text x="48" y="146" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="600" fill="#1C1C1F">Anna Meijer</text>
+
+  <text x="48" y="204" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#1C1C1F" fill-opacity="0.62">IBAN</text>
+  <text x="48" y="236" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="19" fill="#1C1C1F">NL91 ABNA 0417 1643 00</text>
+
+  <text x="48" y="294" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#1C1C1F" fill-opacity="0.62">RECEIPT SENT TO</text>
+  <text x="48" y="326" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="19" fill="#1C1C1F">a.meijer@example.com</text>
+
+  <text x="48" y="384" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#1C1C1F" fill-opacity="0.62">MOBILE</text>
+  <text x="48" y="416" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="19" fill="#1C1C1F">+31 6 12345678</text>
+
+  <text x="672" y="146" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="600" fill="#1C1C1F">&#8364;1,240.00</text>
+  <text x="672" y="176" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#1C1C1F" fill-opacity="0.62">2 August</text>
+
+  <!-- detection regions: accent means selection, same as in the app -->
+  <g fill="none" stroke="#007AFF" stroke-width="2">
+    <rect x="42" y="124" width="176" height="34" rx="3"/>
+    <rect x="42" y="214" width="292" height="32" rx="3"/>
+    <rect x="42" y="304" width="242" height="32" rx="3"/>
+    <rect x="42" y="394" width="166" height="32" rx="3"/>
+  </g>
+
+  <g font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" font-weight="500" fill="#FFFFFF">
+    <rect x="226" y="132" width="46" height="18" fill="#007AFF"/>
+    <text x="232" y="145">NAME</text>
+    <rect x="342" y="222" width="46" height="18" fill="#007AFF"/>
+    <text x="348" y="235">IBAN</text>
+    <rect x="292" y="312" width="52" height="18" fill="#007AFF"/>
+    <text x="298" y="325">EMAIL</text>
+    <rect x="216" y="402" width="52" height="18" fill="#007AFF"/>
+    <text x="222" y="415">PHONE</text>
+  </g>
+</svg>

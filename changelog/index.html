@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Changelog — RedactOffline</title>
+<meta name="description" content="Dated record of RedactOffline app releases and changes to this site.">
+<link rel="canonical" href="https://redactoffline.app/changelog/">
+<link rel="preload" href="/assets/fonts/archivo-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RedactOffline">
+<meta property="og:title" content="Changelog — RedactOffline">
+<meta property="og:description" content="Dated record of RedactOffline app releases and changes to this site.">
+<meta property="og:url" content="https://redactoffline.app/changelog/">
+<meta property="og:image" content="https://redactoffline.app/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Changelog — RedactOffline">
+<meta name="twitter:description" content="Dated record of RedactOffline app releases and changes to this site.">
+<meta name="twitter:image" content="https://redactoffline.app/assets/img/og-image.png">
+<script type="application/ld+json">
+{ "@context": "https://schema.org", "@type": "WebSite", "name": "RedactOffline", "url": "https://redactoffline.app/" }
+</script>
+<script type="application/ld+json">
+{ "@context": "https://schema.org", "@type": "Person", "name": "Timur Mustafin", "url": "https://redactoffline.app/about/", "email": "mailto:timur@mustafin.dev" }
+</script>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/assets/img/logo.png" alt="RedactOffline" width="941" height="524"></a>
+    <nav class="primary">
+      <a href="/how-it-works/">How it works</a>
+      <a href="/why-blurred-screenshots-can-be-unredacted/">Why blur fails</a>
+      <a href="/alternatives/">Alternatives</a>
+      <a href="/faq/">FAQ</a>
+      <a href="/support/">Support</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap narrow prose">
+    <h1>Changelog</h1>
+    <p class="byline">Last updated: <span class="last-updated">August 6, 2026</span></p>
+
+    <p class="lede">Every App Store release gets an entry here, dated, with what actually changed. Changes to this site are logged too, because the claims it makes about the app are part of the product.</p>
+
+    <h2>App</h2>
+    <p>Version 1.0 has not shipped yet — there is no App Store listing to link to and therefore nothing to log. The first entry goes here on release day. If you want to know when that is, <a href="/download/">the download page</a> has the one way to be told.</p>
+
+    <h2>Site</h2>
+
+    <h3>August 6, 2026</h3>
+    <ul>
+      <li>Redesigned the site around the app's own design tokens: the accent, ink, divider and dark-surface colours are the same values the app uses, and the redaction bar became a structural element rather than a decoration.</li>
+      <li>Corrected the pricing description everywhere it appeared. Blur and pixelate are unlocked by the one-time purchase; the free version includes solid fill, which is the style to use for anything sensitive.</li>
+      <li>Added the app's own logo to the header and the link-preview image, re-encoded with a transparent ground so a single file works on both the light and dark colour schemes.</li>
+      <li>Added this page, <a href="/about/">an about page</a>, and <a href="/download/">a download page</a>.</li>
+      <li>Removed a placeholder note about the App Store link that had been left visible on the home page.</li>
+      <li>Added a build check that fails the deploy on placeholder text, broken internal links, malformed structured data, or any third-party asset request.</li>
+    </ul>
+
+    <h3>Earlier</h3>
+    <ul>
+      <li>Initial publication of the site: <a href="/how-it-works/">how it works</a>, <a href="/why-blurred-screenshots-can-be-unredacted/">why blurred screenshots can be unredacted</a>, <a href="/how-to-remove-personal-information-from-a-screenshot-on-iphone/">the step-by-step guide</a>, <a href="/before-you-paste-a-screenshot-into-chatgpt/">the ChatGPT guide</a>, <a href="/alternatives/">alternatives</a> with three comparisons, <a href="/faq/">FAQ</a>, <a href="/privacy/">privacy policy</a>, and <a href="/support/">support</a>.</li>
+    </ul>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="footer-top">
+      <nav>
+        <a href="/how-it-works/">How it works</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/about/">About</a>
+        <a href="/changelog/">Changelog</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/support/">Support</a>
+      </nav>
+      <a class="btn-secondary" href="/download/">Get RedactOffline &rarr;</a>
+    </div>
+    <p>Published by Timur Mustafin. <a href="mailto:timur@mustafin.dev">timur@mustafin.dev</a>. Last updated <span class="last-updated">August 6, 2026</span>.</p>
+  </div>
+</footer>
+</body>
+</html>

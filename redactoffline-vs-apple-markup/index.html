@@ -6,6 +6,7 @@
 <title>RedactOffline vs Apple Markup</title>
 <meta name="description" content="Apple Markup is manual and reversible. RedactOffline auto-detects text and flattens the redaction. Here's the direct comparison.">
 <link rel="canonical" href="https://redactoffline.app/redactoffline-vs-apple-markup/">
+<link rel="preload" href="/assets/fonts/archivo-latin-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/style.css">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="RedactOffline">
@@ -13,7 +14,7 @@
 <meta property="og:description" content="Apple Markup is manual and reversible. RedactOffline auto-detects text and flattens the redaction. Here's the direct comparison.">
 <meta property="og:url" content="https://redactoffline.app/redactoffline-vs-apple-markup/">
 <meta property="og:image" content="https://redactoffline.app/assets/img/og-image.png">
-<meta property="og:image:alt" content="RedactOffline wordmark next to a mock screenshot with two lines of text redacted with a solid blue bar.">
+<meta property="og:image:alt" content="RedactOffline wordmark next to a mock screenshot with two lines of text redacted with a solid black bar.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="RedactOffline vs Apple Markup">
 <meta name="twitter:description" content="Apple Markup is manual and reversible. RedactOffline auto-detects text and flattens the redaction. Here's the direct comparison.">
@@ -22,7 +23,7 @@
 { "@context": "https://schema.org", "@type": "WebSite", "name": "RedactOffline", "url": "https://redactoffline.app/" }
 </script>
 <script type="application/ld+json">
-{ "@context": "https://schema.org", "@type": "Person", "name": "Timur Mustafin", "url": "https://redactoffline.app/", "email": "mailto:timur@mustafin.dev" }
+{ "@context": "https://schema.org", "@type": "Person", "name": "Timur Mustafin", "url": "https://redactoffline.app/about/", "email": "mailto:timur@mustafin.dev" }
 </script>
 <script type="application/ld+json">
 {
@@ -41,20 +42,19 @@
 <body>
 <header class="site">
   <div class="wrap">
-    <a class="logo" href="/">RedactOffline</a>
+    <a class="brand" href="/"><img src="/assets/img/logo.png" alt="RedactOffline" width="941" height="524"></a>
     <nav class="primary">
       <a href="/how-it-works/">How it works</a>
       <a href="/why-blurred-screenshots-can-be-unredacted/">Why blur fails</a>
       <a href="/alternatives/">Alternatives</a>
       <a href="/faq/">FAQ</a>
-      <a href="/privacy/">Privacy</a>
       <a href="/support/">Support</a>
     </nav>
   </div>
 </header>
 
 <main>
-  <div class="wrap">
+  <div class="wrap narrow prose">
     <h1>RedactOffline vs Apple Markup</h1>
     <p class="byline">Last updated: <span class="last-updated">August 6, 2026</span></p>
     <p class="lede">Apple Markup, built into the Photos app, lets you manually draw a black box or shape over part of a photo — but the edit is non-destructive, so anyone with access to the photo can undo it with "Revert to Original." RedactOffline automatically finds and classifies text, then flattens the redaction into the exported image so there's no edit to revert. Markup is still the better tool for quick annotation you don't need to keep private.</p>
@@ -64,22 +64,22 @@
       <thead><tr><th></th><th>RedactOffline</th><th>Apple Markup</th></tr></thead>
       <tbody>
         <tr><td>Text detection</td><td>Automatic, typed categories</td><td>None — manual only</td></tr>
-        <tr><td>Redaction styles</td><td>Solid fill, blur, pixelate</td><td>Solid shapes only; no pixelate/blur filter</td></tr>
+        <tr><td>Redaction styles</td><td>Solid fill free; blur and pixelate with the one-time purchase</td><td>Solid shapes only; no pixelate/blur filter</td></tr>
         <tr><td>Persistence</td><td>Flattened into a new bitmap</td><td>Non-destructive; reversible via "Revert to Original"</td></tr>
         <tr><td>Platforms</td><td>iPhone, iOS 16+</td><td>iPhone, iPad, Mac</td></tr>
         <tr><td>Network access</td><td>None</td><td>None for local edits</td></tr>
-        <tr><td>Price</td><td>Free, 10 lifetime exports; $6.99 one-time for unlimited</td><td>Free, built-in</td></tr>
+        <tr><td>Price</td><td>Free with solid fill and 10 lifetime exports; $6.99 one-time adds blur, pixelate, and unlimited exports</td><td>Free, built-in</td></tr>
       </tbody>
     </table>
     </div>
 
-    <h2>What does Markup do well?</h2>
+    <h2>What Markup does well</h2>
     <p>It's already on every iPhone, it's fast for a one-off annotation, and it covers more than photos — you can markup PDFs and documents in Mail, Notes, and Files too. For anything you're not relying on to actually stay hidden — circling a spot in a screenshot for a coworker, adding an arrow, sketching a quick note — it's the right tool, and installing anything else would be overkill.</p>
 
-    <h2>Where does it fall short as a redaction tool?</h2>
+    <h2>Where it falls short as a redaction tool</h2>
     <p>Two places. First, there's no automatic detection — you have to spot every phone number, address, or name yourself, which is easy to get wrong on a busy screenshot. Second, and more importantly, the edit is <a href="https://support.apple.com/guide/iphone/undo-and-revert-photo-edits-iph2413db0ab/ios" target="_blank" rel="noopener">reversible by design</a>. Photos treats Markup like any other non-destructive edit: open the photo, tap Edit, tap Revert to Original, and the black box is gone, no special software needed. That's a reasonable default for a general photo editor. It's a real problem if you're using it to hide something you actually need hidden — see <a href="/why-blurred-screenshots-can-be-unredacted/">why blurred screenshots can be unredacted</a> for the same issue in other apps.</p>
 
-    <h2>When should I use Markup instead of RedactOffline?</h2>
+    <h2>When Markup is the better choice</h2>
     <ul>
       <li>You're annotating, not redacting — arrows, circles, notes for a colleague.</li>
       <li>You need to mark up a PDF or document, which RedactOffline doesn't support.</li>
@@ -88,8 +88,8 @@
     </ul>
     <p>Otherwise, if the box is covering something you need to actually remove — not just visually cover — use RedactOffline's automatic detection and flattened export instead. See <a href="/how-to-remove-personal-information-from-a-screenshot-on-iphone/">the step-by-step guide</a>.</p>
 
-    <h2>Can I use both?</h2>
-    <p>Yes, and it's a reasonable workflow. Some people use Markup for quick, casual notes on a screenshot — an arrow pointing at a bug, a circle around a UI element — and reach for RedactOffline specifically when the photo is going somewhere outside a trusted conversation and actually needs sensitive text removed rather than just marked up. The two aren't competing for the same job; Markup is a general annotation tool that happens to include a black box, and RedactOffline is built around the assumption that a redaction needs to survive being reopened by whoever receives the image.</p>
+    <h2>Using both together</h2>
+    <p>That's a reasonable workflow. Some people use Markup for quick, casual notes on a screenshot — an arrow pointing at a bug, a circle around a UI element — and reach for RedactOffline specifically when the photo is going somewhere outside a trusted conversation and actually needs sensitive text removed rather than just marked up. The two aren't competing for the same job; Markup is a general annotation tool that happens to include a black box, and RedactOffline is built around the assumption that a redaction needs to survive being reopened by whoever receives the image.</p>
 
     <div class="limits">
       <h2>Limitations</h2>
@@ -99,34 +99,23 @@
       </ul>
     </div>
 
-    <div class="related">
-      <h2>Read next</h2>
-      <ul>
-        <li><a href="/alternatives/">Full alternatives comparison</a></li>
-        <li><a href="/why-blurred-screenshots-can-be-unredacted/">Why blurred screenshots can be unredacted</a></li>
-        <li><a href="/how-to-remove-personal-information-from-a-screenshot-on-iphone/">How to redact a screenshot on iPhone</a></li>
-      </ul>
-    </div>
   </div>
 </main>
 
 <footer class="site">
   <div class="wrap">
-    <nav>
-      <a href="/">Home</a>
-      <a href="/how-it-works/">How it works</a>
-      <a href="/why-blurred-screenshots-can-be-unredacted/">Why blurred screenshots can be unredacted</a>
-      <a href="/how-to-remove-personal-information-from-a-screenshot-on-iphone/">Redact a screenshot on iPhone</a>
-      <a href="/before-you-paste-a-screenshot-into-chatgpt/">Before you paste into ChatGPT</a>
-      <a href="/alternatives/">Alternatives</a>
-      <a href="/redactoffline-vs-apple-markup/">vs Apple Markup</a>
-      <a href="/redactoffline-vs-signal/">vs Signal</a>
-      <a href="/redactoffline-vs-redact/">vs Redact</a>
-      <a href="/faq/">FAQ</a>
-      <a href="/privacy/">Privacy</a>
-      <a href="/support/">Support</a>
-    </nav>
-    <p>RedactOffline is published by Timur Mustafin. Support: <a href="mailto:timur@mustafin.dev">timur@mustafin.dev</a>.</p>
+    <div class="footer-top">
+      <nav>
+        <a href="/how-it-works/">How it works</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/about/">About</a>
+        <a href="/changelog/">Changelog</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/support/">Support</a>
+      </nav>
+      <a class="btn-secondary" href="/download/">Get RedactOffline &rarr;</a>
+    </div>
+    <p>Published by Timur Mustafin. <a href="mailto:timur@mustafin.dev">timur@mustafin.dev</a>. Last updated <span class="last-updated">August 6, 2026</span>.</p>
   </div>
 </footer>
 </body>

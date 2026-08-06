@@ -35,6 +35,12 @@ jobs:
         with:
           enablement: true
 
+      # Nothing else stands between a hand-edited file and production: this
+      # fails the deploy on placeholder text, dead internal links, malformed
+      # JSON-LD, third-party asset requests, or a drifted nav block.
+      - name: Check site
+        run: python3 tools/check-site.py .
+
       # The site is hand-written static HTML, so it ships as-is — no Jekyll.
       - name: Upload site
         uses: actions/upload-pages-artifact@v3
