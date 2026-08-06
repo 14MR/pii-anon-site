@@ -35,3 +35,4 @@ User-agent: Bingbot
 Allow: /
 
 Sitemap: https://redactoffline.app/sitemap.xml
+
