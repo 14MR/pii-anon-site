@@ -2,6 +2,7 @@
 
 Everything here is either a placeholder, an assumption made without being able to verify it directly, or a decision that needs your input. Nothing in this list should be treated as settled.
 
+
 ## Blocking — needs your input before launch
 
 1. **App Store URL.** Still not set. The site no longer renders a `TODO` note about it: instead every call to action points at `/download/`, a real page that explains the listing isn't live and offers a mailto so someone can be told at launch. That page is the single placeholder in the whole site. **At launch:** find-and-replace `href="/download/"` with the App Store URL across the HTML files (14 occurrences, one per page footer plus two on the home page), add `"url": "<App Store URL>"` to the `SoftwareApplication` block in `index.html`, and either repoint `/download/` at the listing or delete it and drop it from `sitemap.xml` and `llms.txt`. `tools/check-site.py` will catch any link you miss.
