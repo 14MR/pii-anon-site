@@ -28,7 +28,7 @@
 <body>
 <header class="site">
   <div class="wrap">
-    <a class="brand" href="/">RedactOffline</a>
+    <a class="brand" href="/"><img src="/assets/img/logo.png" alt="RedactOffline" width="941" height="524"></a>
     <nav class="primary">
       <a href="/how-it-works/">How it works</a>
       <a href="/why-blurred-screenshots-can-be-unredacted/">Why blur fails</a>
@@ -55,6 +55,7 @@
     <ul>
       <li>Redesigned the site around the app's own design tokens: the accent, ink, divider and dark-surface colours are the same values the app uses, and the redaction bar became a structural element rather than a decoration.</li>
       <li>Corrected the pricing description everywhere it appeared. Blur and pixelate are unlocked by the one-time purchase; the free version includes solid fill, which is the style to use for anything sensitive.</li>
+      <li>Added the app's own logo to the header and the link-preview image, re-encoded with a transparent ground so a single file works on both the light and dark colour schemes.</li>
       <li>Added this page, <a href="/about/">an about page</a>, and <a href="/download/">a download page</a>.</li>
       <li>Removed a placeholder note about the App Store link that had been left visible on the home page.</li>
       <li>Added a build check that fails the deploy on placeholder text, broken internal links, malformed structured data, or any third-party asset request.</li>

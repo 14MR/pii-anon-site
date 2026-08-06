@@ -16,7 +16,11 @@ Everything here is either a placeholder, an assumption made without being able t
 
 ## Real gaps — assets that could not be produced from this session
 
-6. **No app logo file.** `Branding/redactoffline-logo.png` lives in the app repo, which this session can't reach (cross-owner repository access isn't supported). The logo *is* embedded as base64 in the PR #40 landing page, but it could not be recovered intact from there either. In the meantime the wordmark is set in Archivo with the redaction bar as its mark — pure CSS, crisp at any size, no image request. **If you want the real logo used instead:** drop it at `assets/img/logo.png` and add an `<img>` inside `.brand` in the header of each page (18 files; the site check enforces that they stay identical).
+6. **Logo — resolved.** You supplied the real lockup, so it's now the wordmark in the header of all 16 full pages and in the Open Graph image, replacing the CSS stand-in.
+
+   It needed one conversion. The original is a 1040 × 610 palette PNG with an **opaque white background**, which would have been a bright rectangle on the dark colour scheme. `assets/img/logo.png` is that file re-encoded as 8-bit **greyscale + alpha**: alpha is derived from luminance, so the ink carries the mark, the ground is transparent, and the counters of "dact" are knocked *out* of the bar rather than painted white. That last part is what lets a single file serve both themes — the letters show whatever is behind them, and dark mode applies `filter: invert(1)`, which flips the colour channel while leaving alpha alone. It's also trimmed to the ink bounding box plus 4px (941 × 524), so header alignment doesn't depend on the source file's padding.
+
+   If you ever replace it, re-run the same conversion rather than dropping the raw file in — an opaque version will look correct in light mode and broken in dark, which is easy to miss. Only the converted file is committed — keep your original master copy outside this repo.
 
 7. **No real product screenshots.** The before/after on the home page is a hand-drawn SVG of a synthetic payment confirmation — accurate about what the app does, but not a photograph of the app. It's labelled as synthetic in the caption. Real captures would be better. **What to capture, in priority order:**
 

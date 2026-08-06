@@ -271,32 +271,34 @@ header.site .wrap {
   gap: var(--space-3) var(--space-4);
 }
 
+/* The app's own lockup. It's a greyscale+alpha PNG: the mark carries the ink,
+   the ground is transparent, and the counters of "dact" are knocked out of the
+   bar so they pick up the page behind them — which is what lets one file work
+   on both themes. */
 .brand {
   display: inline-flex;
-  align-items: baseline;
-  gap: 0.45em;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 1.05rem;
-  letter-spacing: -0.02em;
-  color: var(--color-ink);
+  align-items: center;
   text-decoration: none;
   background: none;
   padding: 0;
   margin: 0;
 }
 
-/* The wordmark's own redaction bar. */
-.brand::before {
-  content: "";
-  width: 22px;
-  height: 10px;
-  background: var(--color-mark);
-  flex: none;
-  transform: translateY(-1px);
+.brand img {
+  height: 38px;
+  width: auto;
+  transition: opacity var(--duration-press) var(--ease-press),
+              transform var(--duration-press) var(--ease-press);
 }
 
-.brand:hover, .brand:focus-visible { color: var(--color-ink); background: none; }
+.brand:hover img, .brand:focus-visible img { opacity: 0.7; }
+.brand:active img { transform: scale(0.975); opacity: 0.78; }
+
+@media (prefers-color-scheme: dark) {
+  /* Inverts the colour channel only; alpha is untouched, so the knocked-out
+     letters keep showing the dark page and the bar reads as light-on-dark. */
+  .brand img { filter: invert(1); }
+}
 
 nav.primary {
   display: flex;
