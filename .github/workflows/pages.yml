@@ -20,7 +20,7 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 15
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -41,10 +41,10 @@ jobs:
         with:
           path: .
 
+      # Note: the ten-minute "Timeout reached, aborting!" is not configurable.
+      # deploy-pages clamps its `timeout` input to MAX_TIMEOUT = 600000 ms, so
+      # passing a larger value is a no-op. If this step times out, the Pages
+      # deployment queue is stuck and needs clearing — a longer wait won't help.
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
-        with:
-          # Milliseconds. The default is 600000 (10 min), which is what the
-          # legacy pipeline aborted at while the deployment sat queued.
-          timeout: 1200000
