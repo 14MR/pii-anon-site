@@ -1,27 +1,146 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>RedactOffline</title>
-  <meta name="description" content="RedactOffline detects text in your photos and screenshots and lets you redact it, entirely on your device. No uploads, no tracking, no accounts.">
-  <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height: 1.55; margin: 0; color: #161616; background: #fafafa; }
-    main { max-width: 760px; margin: 0 auto; padding: 64px 24px; }
-    h1 { font-size: 2.25rem; margin-bottom: 0.5rem; }
-    p { font-size: 1.05rem; }
-    a { color: #0a66ff; }
-    nav a { display: inline-block; margin-right: 1.25rem; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RedactOffline — Remove Text From Photos on iPhone</title>
+<meta name="description" content="RedactOffline finds text in photos and screenshots and permanently removes it on your iPhone. No uploads, no accounts, no network access.">
+<link rel="canonical" href="https://redactoffline.app/">
+<link rel="stylesheet" href="/assets/style.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RedactOffline">
+<meta property="og:title" content="RedactOffline — Remove Text From Photos on iPhone">
+<meta property="og:description" content="Finds text in photos and screenshots and permanently removes it on-device. No uploads, no accounts, no network access.">
+<meta property="og:url" content="https://redactoffline.app/">
+<meta property="og:image" content="https://redactoffline.app/assets/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RedactOffline wordmark next to a mock screenshot with two lines of text redacted with a solid blue bar.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="RedactOffline — Remove Text From Photos on iPhone">
+<meta name="twitter:description" content="Finds text in photos and screenshots and permanently removes it on-device. No uploads, no accounts, no network access.">
+<meta name="twitter:image" content="https://redactoffline.app/assets/img/og-image.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "RedactOffline",
+  "url": "https://redactoffline.app/",
+  "description": "RedactOffline finds text in photos and screenshots and permanently removes it on an iPhone, entirely on-device."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Timur Mustafin",
+  "url": "https://redactoffline.app/",
+  "email": "mailto:timur@mustafin.dev"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "RedactOffline",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "iOS 16.0 or later",
+  "author": { "@type": "Person", "name": "Timur Mustafin" },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD",
+    "description": "Free to download. Includes 10 lifetime redacted exports. A one-time $6.99 in-app purchase unlocks unlimited exports."
+  },
+  "featureList": [
+    "On-device text detection using Apple Vision (VNRecognizeTextRequest)",
+    "Typed PII detection: email, phone number, address, person name, link, credit card number, IBAN, passport/ID machine-readable zone",
+    "Custom user-defined terms to redact",
+    "Three destructive redaction styles: solid fill, blur, pixelate",
+    "System Share Extension for redacting images shared in from other apps",
+    "Batch import and redaction of multiple photos",
+    "No network access, no analytics, no accounts"
+  ]
+}
+</script>
 </head>
 <body>
-  <main>
-    <h1>RedactOffline</h1>
-    <p>Detect text in your photos and screenshots, then redact it — entirely on your device. No uploads, no tracking, no accounts.</p>
-    <nav>
-      <a href="privacy.html">Privacy Policy</a>
-      <a href="support.html">Support</a>
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="/">RedactOffline</a>
+    <nav class="primary">
+      <a href="/how-it-works/">How it works</a>
+      <a href="/why-blurred-screenshots-can-be-unredacted/">Why blur fails</a>
+      <a href="/alternatives/">Alternatives</a>
+      <a href="/faq/">FAQ</a>
+      <a href="/privacy/">Privacy</a>
+      <a href="/support/">Support</a>
     </nav>
-  </main>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <h1>RedactOffline: remove text from photos before you share them</h1>
+    <p class="lede">RedactOffline is an iPhone app that finds text in your photos and screenshots — names, addresses, phone numbers, card numbers — and permanently removes it before you share, save, or paste the image somewhere else. Detection and redaction both run on the device: the app makes no network calls, has no accounts, and collects no analytics. It requires iOS 16.0 or later and runs on iPhone only.</p>
+
+    <h2>What does RedactOffline detect?</h2>
+    <p>RedactOffline reads on-screen text with Apple's Vision framework and classifies it into typed categories: email addresses, phone numbers, street addresses, person names, links, credit card numbers (validated with the Luhn algorithm), IBANs (validated with the mod-97 checksum), and passport or ID machine-readable zones. You can also add your own custom terms — a name, a project codename, an account number — for the app to find on every photo. On iPhones running iOS 26 or later, an additional Apple Intelligence pass can also flag dates of birth, national ID numbers, and usernames. See <a href="/how-it-works/">how it works</a> for the technical detail.</p>
+
+    <h2>How do I redact a screenshot?</h2>
+    <p>Open a photo in the app, or share it in from Photos or Safari using the RedactOffline share extension. Detected text is outlined automatically; tap any region to select it, or select manually, then choose solid fill, blur, or pixelate and export. Full steps are on the <a href="/how-to-remove-personal-information-from-a-screenshot-on-iphone/">step-by-step guide</a>.</p>
+
+    <h2>Is a redacted photo actually safe to share?</h2>
+    <p>Solid fill is. Blur and pixelate are baked into a new bitmap rather than left as a removable overlay, which is more than most redaction tools do — but pixel-level blur and pixelation are still, in principle, reversible with enough effort. Read <a href="/why-blurred-screenshots-can-be-unredacted/">why blurred screenshots can be unredacted</a> before you pick a style for anything sensitive.</p>
+
+    <h2>Does RedactOffline upload my photos anywhere?</h2>
+    <p>No. There is no server component. The app has zero network calls in its codebase, declares no data collection in its App Store privacy manifest, and the only Apple service it contacts is StoreKit, for the one-time Pro purchase. Your photos never leave the device.</p>
+
+    <h2>What can't it do?</h2>
+    <div class="limits">
+      <ul>
+        <li>iPhone only — no iPad, no Mac, no Android.</li>
+        <li>Requires iOS 16.0 or later; Apple Intelligence detection requires iOS 26+.</li>
+        <li>Finds text, not faces — RedactOffline does not detect or blur faces.</li>
+        <li>Images only — no PDF support, no video support.</li>
+        <li>Automatic language detection covers English and German by default, with Dutch added when the device has the Dutch Vision model installed.</li>
+      </ul>
+    </div>
+    <p>If you need face blurring, PDF redaction, or a non-iPhone platform, see <a href="/alternatives/">alternatives</a> for honest recommendations, including cases where a different tool is the right call.</p>
+
+    <h2>Pricing</h2>
+    <p>RedactOffline is free to download and includes 10 lifetime redacted exports. A one-time $6.99 in-app purchase removes the export limit. There is no subscription.</p>
+    <p class="todo">TODO: App Store link not yet live — see CONTENT-GAPS.md.</p>
+
+    <div class="related">
+      <h2>Read next</h2>
+      <ul>
+        <li><a href="/how-it-works/">How it works</a> — the Vision framework, the classifier, and the export pipeline in detail.</li>
+        <li><a href="/before-you-paste-a-screenshot-into-chatgpt/">Before you paste a screenshot into ChatGPT</a> — what leaks when you upload a screenshot to an LLM.</li>
+        <li><a href="/faq/">FAQ</a> — 15 direct answers about detection, redaction, and privacy.</li>
+      </ul>
+    </div>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <nav>
+      <a href="/">Home</a>
+      <a href="/how-it-works/">How it works</a>
+      <a href="/why-blurred-screenshots-can-be-unredacted/">Why blurred screenshots can be unredacted</a>
+      <a href="/how-to-remove-personal-information-from-a-screenshot-on-iphone/">Redact a screenshot on iPhone</a>
+      <a href="/before-you-paste-a-screenshot-into-chatgpt/">Before you paste into ChatGPT</a>
+      <a href="/alternatives/">Alternatives</a>
+      <a href="/redactoffline-vs-apple-markup/">vs Apple Markup</a>
+      <a href="/redactoffline-vs-signal/">vs Signal</a>
+      <a href="/redactoffline-vs-redact/">vs Redact</a>
+      <a href="/faq/">FAQ</a>
+      <a href="/privacy/">Privacy</a>
+      <a href="/support/">Support</a>
+    </nav>
+    <p>RedactOffline is published by Timur Mustafin. Support: <a href="mailto:timur@mustafin.dev">timur@mustafin.dev</a>.</p>
+  </div>
+</footer>
 </body>
 </html>

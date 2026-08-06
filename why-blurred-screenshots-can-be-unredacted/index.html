@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can Someone Recover Text From a Blurred Screenshot?</title>
+<meta name="description" content="Most apps' blur is a removable overlay, not a deletion. Why that matters, what a destructive flatten changes, and why solid fill still beats blur.">
+<link rel="canonical" href="https://redactoffline.app/why-blurred-screenshots-can-be-unredacted/">
+<link rel="stylesheet" href="/assets/style.css">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="RedactOffline">
+<meta property="og:title" content="Can Someone Recover Text From a Blurred Screenshot?">
+<meta property="og:description" content="Most apps' blur is a removable overlay, not a deletion. Why that matters, what a destructive flatten changes, and why solid fill still beats blur.">
+<meta property="og:url" content="https://redactoffline.app/why-blurred-screenshots-can-be-unredacted/">
+<meta property="og:image" content="https://redactoffline.app/assets/img/og-image.png">
+<meta property="og:image:alt" content="RedactOffline wordmark next to a mock screenshot with two lines of text redacted with a solid blue bar.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Can Someone Recover Text From a Blurred Screenshot?">
+<meta name="twitter:description" content="Most apps' blur is a removable overlay, not a deletion. Why that matters, what a destructive flatten changes, and why solid fill still beats blur.">
+<meta name="twitter:image" content="https://redactoffline.app/assets/img/og-image.png">
+<script type="application/ld+json">
+{ "@context": "https://schema.org", "@type": "WebSite", "name": "RedactOffline", "url": "https://redactoffline.app/" }
+</script>
+<script type="application/ld+json">
+{ "@context": "https://schema.org", "@type": "Person", "name": "Timur Mustafin", "url": "https://redactoffline.app/", "email": "mailto:timur@mustafin.dev" }
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Can Someone Recover Text From a Blurred Screenshot?",
+  "description": "Most apps' blur is a removable overlay, not a deletion. Why that matters, what a destructive flatten changes, and why solid fill still beats blur.",
+  "url": "https://redactoffline.app/why-blurred-screenshots-can-be-unredacted/",
+  "datePublished": "2026-08-06",
+  "dateModified": "2026-08-06",
+  "author": { "@type": "Person", "name": "Timur Mustafin" },
+  "publisher": { "@type": "Person", "name": "Timur Mustafin" }
+}
+</script>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="/">RedactOffline</a>
+    <nav class="primary">
+      <a href="/how-it-works/">How it works</a>
+      <a href="/why-blurred-screenshots-can-be-unredacted/">Why blur fails</a>
+      <a href="/alternatives/">Alternatives</a>
+      <a href="/faq/">FAQ</a>
+      <a href="/privacy/">Privacy</a>
+      <a href="/support/">Support</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <h1>Can someone recover text from a blurred screenshot?</h1>
+    <p class="byline">Last updated: <span class="last-updated">August 6, 2026</span></p>
+    <p class="lede">Often, yes. In most photo and markup apps, the blur or black box you draw is a separate editable layer sitting on top of the original image — remove the layer, or revert the edit, and the original text is back, unchanged. A tool that flattens the blur into the actual pixels closes that specific hole. It does not, on its own, make blur as safe as a solid fill: pixel-level blurring and pixelation are known to be reversible in principle, and screenshots of text are an easier target than most images because the alphabet is small and predictable.</p>
+
+    <div class="summary">
+      <p>Summary:</p>
+      <ul>
+        <li>Many redaction tools store blur or black boxes as a non-destructive, editable layer — Apple's own Photos Markup can be undone with a single tap on "Revert to Original."</li>
+        <li>A destructive flatten (RedactOffline renders every style through <code>CIContext.createCGImage</code>) removes that specific failure mode: there is no separate layer to peel off or revert.</li>
+        <li>Flattening is not the same claim as unrecoverable. Solid fill destroys the underlying pixel information. Blur and pixelate, even flattened, still leave statistical traces that published research has shown can be partially reversed.</li>
+        <li>Text is a worse case for blur than most photo content, because the set of possible characters is small and known, which is exactly the kind of structure that makes an obfuscation attack more tractable.</li>
+        <li>For anything that actually matters — a Social Security number, a card number, a home address — use solid fill, not blur or pixelate.</li>
+      </ul>
+    </div>
+
+    <h2>Why doesn't blurring in most apps actually delete anything?</h2>
+    <p>Because most apps treat it as an edit, not a deletion, and modern photo editors are built to be reversible on purpose. Apple's own <a href="https://support.apple.com/en-us/119875" target="_blank" rel="noopener">Markup tool</a> in Photos is a clear example: when you draw a black rectangle or a highlight over part of a photo, that markup is stored as a non-destructive edit. Anyone with access to the photo can open it in the Photos app, tap Edit, and choose <a href="https://support.apple.com/guide/iphone/undo-and-revert-photo-edits-iph2413db0ab/ios" target="_blank" rel="noopener">"Revert to Original"</a> — which removes the markup entirely and restores the unredacted photo, in one tap, with no special tools. The same shape of problem shows up in many blur and annotation apps: the blur is a filter applied to a layer, the layer is separate from the base image, and the layer can be hidden, deleted, or never actually merged into the exported file at all.</p>
+    <p>This is the failure mode that matters most in practice, because it takes zero technical skill to exploit. You don't need to break an encryption scheme or train a model — you need to know that an "undo" or "revert" button exists.</p>
+
+    <h2>What's different about a destructive flatten?</h2>
+    <p>RedactOffline renders every redaction — solid fill, blur, or pixelate — through Core Image's <a href="https://developer.apple.com/documentation/coreimage/cicontext/createcgimage(_:from:)" target="_blank" rel="noopener"><code>CIContext.createCGImage</code></a>, which produces a brand-new, single-plane bitmap. There's no redaction layer sitting above the original in the exported file, because there's no layer at all — the pixels in the redacted region are simply different values now, permanently, in the one image that gets saved. See <a href="/how-it-works/">how it works</a> for the specific APIs involved. The unredacted original exists only in memory for the length of the editing session and is never written into the export.</p>
+    <p>That closes the "just hit revert" attack completely. It does not automatically make every redaction style equally safe.</p>
+
+    <h2>If the blur is flattened, is it unrecoverable?</h2>
+    <p>Not necessarily — and this is the honest part most redaction tools skip. Solid fill replaces pixels with a single constant color, which discards the underlying information; there's nothing left to statistically recover. Blur and pixelation are different: they're both linear, well-understood transformations that preserve <em>some</em> structure of what was underneath — low-frequency shape, edges, rough color distribution. A blurred region still correlates with the original content, even though a human eye can no longer read it.</p>
+    <p>Researchers have demonstrated exactly this. In <a href="https://arxiv.org/abs/1609.00408" target="_blank" rel="noopener">"Defeating Image Obfuscation with Deep Learning"</a> (McPherson, Shokri, and Shmatikov), neural networks trained on obfuscated images were able to recover faces, objects, and handwritten digits that had been protected with mosaicing (pixelation) and blurring — the same two techniques most redaction tools, including RedactOffline, offer as visual styles. The attack doesn't need the original photo; it needs enough examples of the same kind of content to learn what the obfuscation is hiding.</p>
+    <p>Screenshot text is, if anything, an easier target than faces. A face has enormous natural variation; a line of text on an iPhone screen does not — it's rendered in one of a small number of system fonts, in a narrow range of sizes, against a mostly uniform background. That's exactly the kind of narrow, structured problem a model can learn well. A blurred or pixelated area of text is not the same risk as a blurred face in a crowd photo — it's closer to a puzzle with very few possible solutions.</p>
+
+    <h2>So does flattening the blur help at all, or should I just always use solid?</h2>
+    <p>It helps, it just doesn't help as much as solid fill. Flattening removes the zero-effort attack — no one can revert or peel off a baked-in blur the way they can with Markup's black box. What's left is a much harder, model-based attack that requires someone to specifically target your image with the right tools and, in most real-world sharing situations, the motivation to bother. That's a meaningfully smaller attack surface than an editable overlay, but it is not the same guarantee as "the original pixels are gone," which is what solid fill actually delivers.</p>
+    <p>Recommending against one of our own redaction styles for sensitive content isn't a hedge — it's the accurate technical position. Use blur or pixelate when you want to obscure something that doesn't carry real risk if it's ever partially reconstructed — a busy background, a logo, something you'd rather not show but wouldn't be harmed by. Use <strong>solid fill</strong> for anything that actually matters: card numbers, ID numbers, addresses, phone numbers, full names tied to sensitive content, MRZ lines on passports or ID cards.</p>
+
+    <h2>What should I actually do before sharing a screenshot?</h2>
+    <ol>
+      <li>Let RedactOffline detect the text automatically, or select it manually.</li>
+      <li>For anything sensitive — financial, identity, medical, legal — choose <strong>solid fill</strong>, not blur or pixelate.</li>
+      <li>Reserve blur and pixelate for content you want to obscure but that isn't harmful if imperfectly hidden.</li>
+      <li>Export and share the redacted copy; the original stays only on your device unless you separately choose to share it.</li>
+    </ol>
+    <p>For the full detection and export pipeline, see <a href="/how-it-works/">how it works</a>. For the tap-by-tap process, see <a href="/how-to-remove-personal-information-from-a-screenshot-on-iphone/">how to redact a screenshot on iPhone</a>.</p>
+
+    <div class="limits">
+      <h2>Limitations</h2>
+      <ul>
+        <li>RedactOffline detects and redacts text, not faces — this page is specifically about text redaction, and none of it applies to face blurring.</li>
+        <li>No redaction tool, including this one, can protect information that was already visible before you redacted it — screen recordings, cached copies, or a photo taken of the original before editing are outside any app's control.</li>
+        <li>iPhone only, iOS 16.0 or later. See <a href="/how-it-works/">how it works</a> for the full technical picture.</li>
+      </ul>
+    </div>
+
+    <div class="related">
+      <h2>Read next</h2>
+      <ul>
+        <li><a href="/how-it-works/">How it works</a> — the detection and flattening pipeline in detail.</li>
+        <li><a href="/redactoffline-vs-apple-markup/">RedactOffline vs Apple Markup</a> — the revert-to-original problem, compared directly.</li>
+        <li><a href="/how-to-remove-personal-information-from-a-screenshot-on-iphone/">How to redact a screenshot on iPhone</a>.</li>
+      </ul>
+    </div>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <nav>
+      <a href="/">Home</a>
+      <a href="/how-it-works/">How it works</a>
+      <a href="/why-blurred-screenshots-can-be-unredacted/">Why blurred screenshots can be unredacted</a>
+      <a href="/how-to-remove-personal-information-from-a-screenshot-on-iphone/">Redact a screenshot on iPhone</a>
+      <a href="/before-you-paste-a-screenshot-into-chatgpt/">Before you paste into ChatGPT</a>
+      <a href="/alternatives/">Alternatives</a>
+      <a href="/redactoffline-vs-apple-markup/">vs Apple Markup</a>
+      <a href="/redactoffline-vs-signal/">vs Signal</a>
+      <a href="/redactoffline-vs-redact/">vs Redact</a>
+      <a href="/faq/">FAQ</a>
+      <a href="/privacy/">Privacy</a>
+      <a href="/support/">Support</a>
+    </nav>
+    <p>RedactOffline is published by Timur Mustafin. Support: <a href="mailto:timur@mustafin.dev">timur@mustafin.dev</a>.</p>
+  </div>
+</footer>
+</body>
+</html>
