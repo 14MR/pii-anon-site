@@ -1,0 +1,51 @@
+name: Unstick Pages deployment
+
+# Manual maintenance utility.
+#
+# Pages serializes deployments per repository, so a single deployment stuck in
+# `deployment_queued` blocks every later one until deploy-pages gives up at its
+# hardcoded ten-minute ceiling. When the owning workflow run is itself wedged,
+# the Actions cancel endpoint refuses it (409 "Cannot cancel a workflow re-run
+# that has not yet queued") and the deployment cannot be cleared from the UI.
+#
+# The Pages deployment cancel endpoint still works in that state, so this job
+# calls it directly using a token with `pages: write`. It also dumps the Pages
+# site record, which is the quickest way to see the build type and the custom
+# domain / HTTPS state.
+
+on:
+  workflow_dispatch:
+    inputs:
+      deployment_id:
+        description: "Pages deployment ID to cancel (this is the commit SHA). Leave empty to only report site state."
+        required: false
+        type: string
+
+permissions:
+  contents: read
+  pages: write
+
+jobs:
+  unstick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Report Pages site state
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api "repos/$GITHUB_REPOSITORY/pages"
+
+      - name: List recent Pages deployments
+        env:
+          GH_TOKEN: ${{ github.token }}
+        # Best effort: this endpoint is not available on every plan.
+        run: gh api "repos/$GITHUB_REPOSITORY/pages/deployments" || true
+
+      - name: Cancel stuck deployment
+        if: inputs.deployment_id != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DEPLOYMENT_ID: ${{ inputs.deployment_id }}
+        run: |
+          gh api --method POST \
+            "repos/$GITHUB_REPOSITORY/pages/deployments/$DEPLOYMENT_ID/cancel"
