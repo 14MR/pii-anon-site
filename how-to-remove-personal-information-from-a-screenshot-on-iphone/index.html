@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Remove Personal Info From a Screenshot on iPhone</title>
+<meta name="description" content="Step-by-step: redact text in a screenshot using the RedactOffline app or its Share Extension, and where Apple's Markup tool falls short.">
+<link rel="canonical" href="https://redactoffline.app/how-to-remove-personal-information-from-a-screenshot-on-iphone/">
+<link rel="stylesheet" href="/assets/style.css">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="RedactOffline">
+<meta property="og:title" content="How to Remove Personal Info From a Screenshot on iPhone">
+<meta property="og:description" content="Step-by-step: redact text in a screenshot using the RedactOffline app or its Share Extension, and where Apple's Markup tool falls short.">
+<meta property="og:url" content="https://redactoffline.app/how-to-remove-personal-information-from-a-screenshot-on-iphone/">
+<meta property="og:image" content="https://redactoffline.app/assets/img/og-image.png">
+<meta property="og:image:alt" content="RedactOffline wordmark next to a mock screenshot with two lines of text redacted with a solid blue bar.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to Remove Personal Info From a Screenshot on iPhone">
+<meta name="twitter:description" content="Step-by-step: redact text in a screenshot using the RedactOffline app or its Share Extension, and where Apple's Markup tool falls short.">
+<meta name="twitter:image" content="https://redactoffline.app/assets/img/og-image.png">
+<script type="application/ld+json">
+{ "@context": "https://schema.org", "@type": "WebSite", "name": "RedactOffline", "url": "https://redactoffline.app/" }
+</script>
+<script type="application/ld+json">
+{ "@context": "https://schema.org", "@type": "Person", "name": "Timur Mustafin", "url": "https://redactoffline.app/", "email": "mailto:timur@mustafin.dev" }
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to remove personal information from a screenshot on iPhone",
+  "description": "Redact text in a screenshot using the RedactOffline app, entirely on-device.",
+  "datePublished": "2026-08-06",
+  "dateModified": "2026-08-06",
+  "step": [
+    { "@type": "HowToStep", "position": 1, "name": "Open RedactOffline", "text": "Open the RedactOffline app on your iPhone." },
+    { "@type": "HowToStep", "position": 2, "name": "Import the screenshot", "text": "Import the screenshot from your photo library, take a new photo, or import several at once with batch import." },
+    { "@type": "HowToStep", "position": 3, "name": "Review the detected regions", "text": "Review the automatically detected text regions, each labeled by type, such as email, phone number, address, or credit card number." },
+    { "@type": "HowToStep", "position": 4, "name": "Adjust the selection", "text": "Tap to accept or remove any detected region, or manually select additional text the detector missed." },
+    { "@type": "HowToStep", "position": 5, "name": "Choose a redaction style", "text": "Choose solid fill for anything sensitive, or blur or pixelate for lower-stakes content." },
+    { "@type": "HowToStep", "position": 6, "name": "Export the redacted image", "text": "Export by saving to Photos, sharing, or copying to the pasteboard. The original photo is never modified." }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="/">RedactOffline</a>
+    <nav class="primary">
+      <a href="/how-it-works/">How it works</a>
+      <a href="/why-blurred-screenshots-can-be-unredacted/">Why blur fails</a>
+      <a href="/alternatives/">Alternatives</a>
+      <a href="/faq/">FAQ</a>
+      <a href="/privacy/">Privacy</a>
+      <a href="/support/">Support</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <h1>How to remove personal information from a screenshot on iPhone</h1>
+    <p class="byline">Last updated: <span class="last-updated">August 6, 2026</span></p>
+    <p class="lede">Open the screenshot in RedactOffline, let it automatically detect text like phone numbers and addresses, choose which regions to redact and with which style, then export. You can also skip opening the app entirely and redact a screenshot straight from the Share sheet in Photos, Messages, or Safari, using RedactOffline's Share Extension. Both paths run entirely on the device, with no upload step.</p>
+
+    <div class="summary">
+      <p>Summary:</p>
+      <ul>
+        <li>The RedactOffline app auto-detects text and classifies it by type before you redact.</li>
+        <li>The Share Extension redacts images shared in from any app, up to three at a time, without opening RedactOffline first.</li>
+        <li>Solid fill permanently destroys the pixel data in a region; blur and pixelate are flattened but not equally safe — see <a href="/why-blurred-screenshots-can-be-unredacted/">why blurred screenshots can be unredacted</a>.</li>
+        <li>Apple's built-in Markup tool can cover text with a black box, but the edit is non-destructive and can be undone with "Revert to Original."</li>
+        <li>Nothing about the screenshot or its text is uploaded anywhere during this process.</li>
+      </ul>
+    </div>
+
+    <h2>How do I redact a screenshot using the RedactOffline app?</h2>
+    <ol>
+      <li>Open RedactOffline.</li>
+      <li>Import the screenshot from your photo library, take a new photo, or import several at once with batch import.</li>
+      <li>Review the automatically detected text regions, each labeled by type, such as email, phone number, address, or credit card number.</li>
+      <li>Tap to accept or remove any detected region, or manually select additional text the detector missed.</li>
+      <li>Choose solid fill for anything sensitive, or blur or pixelate for lower-stakes content.</li>
+      <li>Export by saving to Photos, sharing, or copying to the pasteboard. The original photo is never modified.</li>
+    </ol>
+
+    <h2>How do I redact a screenshot without opening the app first?</h2>
+    <p>Use the system Share Extension:</p>
+    <ol>
+      <li>From Photos, Messages, Safari, or any app showing the screenshot, tap Share.</li>
+      <li>Choose RedactOffline from the share sheet. You can share up to three images at once this way.</li>
+      <li>Review the detected regions and adjust the selection the same way as in the full app.</li>
+      <li>Choose a redaction style and export back to Photos or forward it on.</li>
+    </ol>
+
+    <h2>Does Apple's Markup tool already do this?</h2>
+    <p>Partly, and with an important gap. Markup, built into the Photos app, lets you draw shapes, lines, and black boxes over a photo by hand — see Apple's own guide to <a href="https://support.apple.com/en-us/119875" target="_blank" rel="noopener">using Markup</a>. It has no automatic text detection: you have to notice every phone number, address, or name yourself and cover it manually. It also has no pixelation filter, so there's no built-in way to obscure something without fully blocking it.</p>
+    <p>The bigger issue is that Markup edits are non-destructive by design. A black box you draw over a phone number can be removed later by anyone with access to the photo, using Apple's own <a href="https://support.apple.com/guide/iphone/undo-and-revert-photo-edits-iph2413db0ab/ios" target="_blank" rel="noopener">"Revert to Original"</a> feature — no special software required, just the Edit screen. That makes Markup fine for casual annotation, but not something to rely on when the box is covering information you actually need hidden. See <a href="/redactoffline-vs-apple-markup/">RedactOffline vs Apple Markup</a> for a direct comparison.</p>
+
+    <h2>Which redaction style should I actually pick?</h2>
+    <p>Solid fill for anything that matters — card numbers, ID numbers, addresses, full names attached to sensitive content. Blur and pixelate are flattened into the image too, so they can't be casually reverted the way Markup's black box can, but they're not equivalent to solid fill: pixel-level blur and pixelation are, in principle, reversible with the right tools, and text is an easier target for that kind of attack than most photos. The full explanation is on <a href="/why-blurred-screenshots-can-be-unredacted/">why blurred screenshots can be unredacted</a>.</p>
+
+    <h2>Do I need an internet connection to redact a screenshot?</h2>
+    <p>No. Detection and redaction both run on the device using Apple's Vision framework — see <a href="/how-it-works/">how it works</a>. RedactOffline has no network code for this process; the screenshot never leaves your iPhone.</p>
+
+    <h2>How do I make sure I didn't miss anything before sharing?</h2>
+    <p>Zoom into the exported image before you send it, especially the corners and any small print — timestamps, watermarks, or a signature line are easy to skim past. Automatic detection is good at named categories like phone numbers and addresses, but it's still worth a manual check on dense screenshots, such as a full-page document or a chat thread with several messages stacked close together. If you add a custom term (a name, a project codename), remember it only matches that exact text, not variations or misspellings of it.</p>
+
+    <h2>What if the screenshot also has a face in it?</h2>
+    <p>RedactOffline won't help with that — it detects and redacts text only, not faces. If a screenshot has both text you need hidden and a face that also needs to be obscured, redact the text in RedactOffline first, then use a tool with face detection for the rest. See <a href="/alternatives/">alternatives</a> for options that do face blurring.</p>
+
+    <h2>Common mistakes when redacting a screenshot</h2>
+    <ul>
+      <li><strong>Trusting a black box without checking how it was made.</strong> If it was drawn with Markup or a similar non-destructive editor, it can be reverted by anyone who opens the photo's edit history.</li>
+      <li><strong>Cropping instead of redacting.</strong> Cropping out a section only removes it visually from the displayed frame in some apps; it doesn't guarantee the original data isn't still attached, and it does nothing for information you can still see in the cropped frame.</li>
+      <li><strong>Sharing the wrong copy.</strong> After exporting a redacted version, double-check you're attaching the redacted file and not the original from your camera roll — they can look identical in a photo picker at a glance.</li>
+      <li><strong>Assuming blur is as safe as a black box.</strong> It generally isn't; see <a href="/why-blurred-screenshots-can-be-unredacted/">why blurred screenshots can be unredacted</a>.</li>
+    </ul>
+
+    <div class="limits">
+      <h2>Limitations</h2>
+      <ul>
+        <li>iPhone only, requires iOS 16.0 or later.</li>
+        <li>Detects text, not faces — there's no face-blurring feature.</li>
+        <li>Works on images; there's no PDF or video support.</li>
+        <li>The Share Extension accepts up to three images per share.</li>
+        <li>Automatic language detection covers English and German by default, with Dutch added if the device has the Dutch Vision model installed.</li>
+      </ul>
+    </div>
+
+    <div class="related">
+      <h2>Read next</h2>
+      <ul>
+        <li><a href="/why-blurred-screenshots-can-be-unredacted/">Why blurred screenshots can be unredacted</a></li>
+        <li><a href="/redactoffline-vs-apple-markup/">RedactOffline vs Apple Markup</a></li>
+        <li><a href="/how-it-works/">How it works</a></li>
+      </ul>
+    </div>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <nav>
+      <a href="/">Home</a>
+      <a href="/how-it-works/">How it works</a>
+      <a href="/why-blurred-screenshots-can-be-unredacted/">Why blurred screenshots can be unredacted</a>
+      <a href="/how-to-remove-personal-information-from-a-screenshot-on-iphone/">Redact a screenshot on iPhone</a>
+      <a href="/before-you-paste-a-screenshot-into-chatgpt/">Before you paste into ChatGPT</a>
+      <a href="/alternatives/">Alternatives</a>
+      <a href="/redactoffline-vs-apple-markup/">vs Apple Markup</a>
+      <a href="/redactoffline-vs-signal/">vs Signal</a>
+      <a href="/redactoffline-vs-redact/">vs Redact</a>
+      <a href="/faq/">FAQ</a>
+      <a href="/privacy/">Privacy</a>
+      <a href="/support/">Support</a>
+    </nav>
+    <p>RedactOffline is published by Timur Mustafin. Support: <a href="mailto:timur@mustafin.dev">timur@mustafin.dev</a>.</p>
+  </div>
+</footer>
+</body>
+</html>

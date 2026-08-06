@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Before You Paste a Screenshot Into ChatGPT</title>
+<meta name="description" content="Screenshots you upload to an AI chat often carry more than the question you meant to ask. What leaks, and how to redact first.">
+<link rel="canonical" href="https://redactoffline.app/before-you-paste-a-screenshot-into-chatgpt/">
+<link rel="stylesheet" href="/assets/style.css">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="RedactOffline">
+<meta property="og:title" content="Before You Paste a Screenshot Into ChatGPT">
+<meta property="og:description" content="Screenshots you upload to an AI chat often carry more than the question you meant to ask. What leaks, and how to redact first.">
+<meta property="og:url" content="https://redactoffline.app/before-you-paste-a-screenshot-into-chatgpt/">
+<meta property="og:image" content="https://redactoffline.app/assets/img/og-image.png">
+<meta property="og:image:alt" content="RedactOffline wordmark next to a mock screenshot with two lines of text redacted with a solid blue bar.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Before You Paste a Screenshot Into ChatGPT">
+<meta name="twitter:description" content="Screenshots you upload to an AI chat often carry more than the question you meant to ask. What leaks, and how to redact first.">
+<meta name="twitter:image" content="https://redactoffline.app/assets/img/og-image.png">
+<script type="application/ld+json">
+{ "@context": "https://schema.org", "@type": "WebSite", "name": "RedactOffline", "url": "https://redactoffline.app/" }
+</script>
+<script type="application/ld+json">
+{ "@context": "https://schema.org", "@type": "Person", "name": "Timur Mustafin", "url": "https://redactoffline.app/", "email": "mailto:timur@mustafin.dev" }
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Before You Paste a Screenshot Into ChatGPT",
+  "description": "Screenshots you upload to an AI chat often carry more than the question you meant to ask. What leaks, and how to redact first.",
+  "url": "https://redactoffline.app/before-you-paste-a-screenshot-into-chatgpt/",
+  "datePublished": "2026-08-06",
+  "dateModified": "2026-08-06",
+  "author": { "@type": "Person", "name": "Timur Mustafin" },
+  "publisher": { "@type": "Person", "name": "Timur Mustafin" }
+}
+</script>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="/">RedactOffline</a>
+    <nav class="primary">
+      <a href="/how-it-works/">How it works</a>
+      <a href="/why-blurred-screenshots-can-be-unredacted/">Why blur fails</a>
+      <a href="/alternatives/">Alternatives</a>
+      <a href="/faq/">FAQ</a>
+      <a href="/privacy/">Privacy</a>
+      <a href="/support/">Support</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <h1>Before you paste a screenshot into ChatGPT</h1>
+    <p class="byline">Last updated: <span class="last-updated">August 6, 2026</span></p>
+    <p class="lede">A screenshot you upload to an AI chat carries everything visible in the frame, not just the part you meant to ask about — the notification banner at the top, the other browser tabs, the contact name on a message thread, the account number in a spreadsheet column you weren't asking about. Before uploading, redact anything in the image you wouldn't want stored or used outside the conversation, because once it's uploaded, you're relying on the AI provider's data policy, not your own control over the file.</p>
+
+    <div class="summary">
+      <p>Summary:</p>
+      <ul>
+        <li>Screenshots leak incidental information — what's around your actual question, not just the question itself.</li>
+        <li>Many consumer AI chat products use uploaded content, including images, to improve their models by default, and require you to actively opt out.</li>
+        <li>Telling the model to "ignore" personal information in an image doesn't stop the image from being processed or, depending on settings, retained — it only affects how the model responds.</li>
+        <li>Redacting the image before you upload it is a decision you can verify yourself; a data-retention setting is a decision you're trusting someone else to honor.</li>
+        <li>Pasting the relevant text instead of a screenshot, when possible, avoids the problem entirely.</li>
+      </ul>
+    </div>
+
+    <h2>What actually leaks when you paste a screenshot into an AI chat?</h2>
+    <p>Usually it's not the thing you meant to ask about — it's everything else in the frame that you stopped noticing because you look at it every day. Common examples:</p>
+    <ul>
+      <li>A phone notification banner across the top of the screen, showing a message preview from someone else.</li>
+      <li>Other open browser tabs or app icons visible in a window screenshot.</li>
+      <li>A contact's name, phone number, or photo in a messaging screenshot you're asking about for an unrelated reason.</li>
+      <li>An account number, balance, or transaction history in a spreadsheet or banking app screenshot, when you only meant to ask about one cell.</li>
+      <li>An email signature with a direct phone number or address, included automatically at the bottom of a forwarded message.</li>
+    </ul>
+    <p>None of this is intentional oversharing. It's the normal result of a screenshot capturing a whole rectangle of screen instead of the one fact you actually wanted to ask about.</p>
+
+    <h2>Does the AI company keep the image after I upload it?</h2>
+    <p>It depends on the product and your account settings, and it's worth checking rather than assuming. As one example, ChatGPT's consumer plans — including the paid Plus tier — use conversation content, including uploaded images, to help train future models by default; turning that off requires going into data controls and disabling it yourself. Business, Enterprise, and API-based products generally handle this differently. The specifics vary by provider and change over time, so the safe assumption is: unless you've explicitly confirmed otherwise for the product you're using right now, treat an upload as something that may be retained.</p>
+
+    <h2>Does asking the AI to "ignore the personal info" help?</h2>
+    <p>No. An instruction like that changes what the model chooses to talk about in its reply — it doesn't stop the image from being processed, and it doesn't affect whether the platform retains or trains on it. The image was already uploaded and read in full before the model ever saw your instruction.</p>
+
+    <h2>What should I actually do before uploading a screenshot to an LLM?</h2>
+    <ol>
+      <li>Redact anything identifying that isn't relevant to your question — names, phone numbers, addresses, account numbers — with a permanent, non-reversible style. See <a href="/why-blurred-screenshots-can-be-unredacted/">why blurred screenshots can be unredacted</a> before choosing blur over solid fill.</li>
+      <li>Crop out parts of the screen that aren't relevant, like notification banners or adjacent tabs.</li>
+      <li>Check the specific product's data-retention or training toggle if you're not sure what its default is.</li>
+      <li>When the content is simple, paste text instead of a screenshot — it's easier to control exactly what's included.</li>
+    </ol>
+
+    <h2>Is pasting text different from pasting a screenshot?</h2>
+    <p>Yes, in one important way: text lets you choose exactly what to include. You can copy the three lines that matter and leave out the rest. A screenshot captures a rectangle of your screen indiscriminately, including whatever happened to be there. If the content you're asking about is plain text — an error message, a paragraph, a table — pasting the text is usually both easier to redact and easier to control than a screenshot.</p>
+
+    <div class="limits">
+      <h2>Limitations</h2>
+      <ul>
+        <li>RedactOffline redacts what's in the image before you upload it; it has no connection to any AI product and can't affect a platform's storage or training decisions after the fact.</li>
+        <li>It detects and redacts text, not faces — a screenshot with a photo of a person in it still needs a separate step if the face itself is sensitive.</li>
+        <li>Data-retention and training policies belong to the AI provider, change over time, and are outside the scope of anything this page can guarantee — check the current settings for whichever product you're using.</li>
+      </ul>
+    </div>
+
+    <div class="related">
+      <h2>Read next</h2>
+      <ul>
+        <li><a href="/why-blurred-screenshots-can-be-unredacted/">Why blurred screenshots can be unredacted</a></li>
+        <li><a href="/how-to-remove-personal-information-from-a-screenshot-on-iphone/">How to redact a screenshot on iPhone</a></li>
+        <li><a href="/how-it-works/">How it works</a></li>
+      </ul>
+    </div>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <nav>
+      <a href="/">Home</a>
+      <a href="/how-it-works/">How it works</a>
+      <a href="/why-blurred-screenshots-can-be-unredacted/">Why blurred screenshots can be unredacted</a>
+      <a href="/how-to-remove-personal-information-from-a-screenshot-on-iphone/">Redact a screenshot on iPhone</a>
+      <a href="/before-you-paste-a-screenshot-into-chatgpt/">Before you paste into ChatGPT</a>
+      <a href="/alternatives/">Alternatives</a>
+      <a href="/redactoffline-vs-apple-markup/">vs Apple Markup</a>
+      <a href="/redactoffline-vs-signal/">vs Signal</a>
+      <a href="/redactoffline-vs-redact/">vs Redact</a>
+      <a href="/faq/">FAQ</a>
+      <a href="/privacy/">Privacy</a>
+      <a href="/support/">Support</a>
+    </nav>
+    <p>RedactOffline is published by Timur Mustafin. Support: <a href="mailto:timur@mustafin.dev">timur@mustafin.dev</a>.</p>
+  </div>
+</footer>
+</body>
+</html>
