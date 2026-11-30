@@ -880,3 +880,32 @@ footer.site p { margin: 0; }
   .section-dark { background: none; color: inherit; }
   .section-dark h2, .section-dark h3, .section-dark p { color: inherit; }
 }
+
+/* iPhone release preview */
+.release-hero { border-bottom: 1px solid var(--color-divider); }
+.release-hero-grid { display: grid; grid-template-columns: 1.22fr 1fr; align-items: center; gap: clamp(32px, 6vw, 80px); }
+.release-intro h1 { font-size: clamp(2.35rem, 5vw, 3.9rem); line-height: 1.06; letter-spacing: -.055em; }
+.release-intro .redact-bar { display: inline-block; padding: 0 .1em .05em; margin-top: .07em; }
+.release-intro .lede { max-width: 40ch; font-size: var(--fs-lg); color: var(--color-ink-secondary); margin: 1.4rem 0; }
+.release-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 24px; margin-bottom: 14px; }
+.release-player { background: #142638; color: #f5f9ff; padding: 20px; border-radius: 24px; margin: 0; text-align: center; }
+.release-player video { display: block; width: min(100%, 228px); height: auto; margin: auto; background: #102133; }
+.release-player figcaption { color: #d7e3f2; font-size: .75rem; }
+.release-gallery h2, .release-details h2 { margin: 0 0 var(--space-6); }
+.release-shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 3vw, 32px); }
+.release-shots figure { margin: 0; }
+.release-shots img { border: none; }
+.release-shots figcaption { font-family: var(--font-sans); font-size: var(--fs-base); }
+.release-details { background: var(--color-code-bg); }
+.release-links { margin: var(--space-6) 0 0; }
+.release-home { padding-bottom: 0; }
+@media (max-width: 760px) {
+  .release-hero-grid { grid-template-columns: minmax(0, 1fr); }
+  .release-player video { width: min(100%, 218px); }
+  .release-hero, section.release-hero:first-of-type, .release-gallery, .release-details { padding: 40px 0; }
+  .release-player { max-width: 480px; width: 100%; justify-self: center; }
+}
+@media (max-width: 600px) {
+  .release-shots { grid-auto-flow: column; grid-auto-columns: min(76vw, 280px); grid-template-columns: none; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 0 14px; }
+  .release-shots figure { scroll-snap-align: start; }
+}

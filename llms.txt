@@ -1,22 +1,22 @@
 # RedactOffline
 
-> RedactOffline is an iPhone app that finds text in photos and screenshots using Apple's Vision framework and permanently removes it on-device, with no network access, no accounts, and no analytics.
+> RedactOffline 1.0 is a free iPhone editor for photos, scans and PDFs. Text recognition and redaction run locally. All three styles and unlimited exports are included. An optional additional detection model downloads from GitHub.
 
 ## Pages
 
-- [Home](https://redactoffline.app/): What RedactOffline does, who it's for, the situations it's for, how to verify the no-network claim, and its core privacy, pricing, and platform facts.
-- [Get RedactOffline](https://redactoffline.app/download/): Where to get the app, what the free version includes, and what the one-time purchase unlocks. The App Store listing is not live yet.
+- [Home](https://redactoffline.app/): What RedactOffline does, who it's for, the situations it's for, the release preview, screenshots and offline editing features.
+- [Get RedactOffline](https://redactoffline.app/download/): Where to get the app, what iPhone 1.0 includes. The App Store listing is not live yet.
 - [About](https://redactoffline.app/about/): Who builds and publishes the app, why it exists, and what it deliberately does not do.
 - [Changelog](https://redactoffline.app/changelog/): Dated record of app releases and changes to this site.
-- [How it works](https://redactoffline.app/how-it-works/): The Vision-based detection pipeline, the typed PII classifier, and the pixel-flattening export process, with the specific Apple APIs involved.
+- [How it works](https://redactoffline.app/how-it-works/): On-device recognition, selection, flattening and local projects.
 - [Why blurred screenshots can be unredacted](https://redactoffline.app/why-blurred-screenshots-can-be-unredacted/): Why most apps' blur is a removable overlay, what a destructive flatten changes, and why solid fill is still safer than blur or pixelate.
 - [How to remove personal information from a screenshot on iPhone](https://redactoffline.app/how-to-remove-personal-information-from-a-screenshot-on-iphone/): Step-by-step instructions for redacting a screenshot in the app or via the Share Extension, and where Apple's Markup tool falls short.
 - [Before you paste a screenshot into ChatGPT](https://redactoffline.app/before-you-paste-a-screenshot-into-chatgpt/): What incidental personal information typically leaks in a screenshot uploaded to an AI chat product, and how to redact first.
-- [Alternatives](https://redactoffline.app/alternatives/): Honest comparison of RedactOffline against Apple Markup, Signal's blur tool, and Redact, plus when to use a different tool entirely for faces, PDFs, video, or Android.
+- [Alternatives](https://redactoffline.app/alternatives/): Honest comparison of RedactOffline against Apple Markup, Signal's blur tool, and Redact, plus when to use a different tool entirely for faces, video or Android.
 - [RedactOffline vs Apple Markup](https://redactoffline.app/redactoffline-vs-apple-markup/): Direct comparison focused on automatic detection versus manual annotation, and destructive versus reversible edits.
 - [RedactOffline vs Signal](https://redactoffline.app/redactoffline-vs-signal/): Direct comparison of RedactOffline's text redaction against Signal's automatic face-blurring tool.
 - [RedactOffline vs Redact](https://redactoffline.app/redactoffline-vs-redact/): Direct comparison against the closest competing iOS app for on-device automatic text redaction.
-- [FAQ](https://redactoffline.app/faq/): 15 direct answers covering detection categories, redaction styles, metadata handling, pricing, and platform support. Pricing: free includes solid-fill redaction and 10 lifetime exports; a one-time $6.99 purchase unlocks blur and pixelate and removes the export limit.
+- [FAQ](https://redactoffline.app/faq/): Answers covering recognition, redaction styles, local projects, PDF export, pricing and platform support.
 - [Privacy policy](https://redactoffline.app/privacy/): What data RedactOffline collects (none) and how photos are processed.
 - [Support](https://redactoffline.app/support/): Contact information and answers to common support questions.
 

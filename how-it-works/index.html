@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>How RedactOffline Finds and Removes Text From Photos</title>
-<meta name="description" content="How RedactOffline detects text with Apple Vision, classifies it into typed PII categories, and permanently flattens redactions into the exported image.">
+<title>How RedactOffline finds and covers text on iPhone</title>
+<meta name="description" content="How RedactOffline recognizes text on iPhone and exports edited images and flattened PDF pages.">
 <link rel="canonical" href="https://redactoffline.app/how-it-works/">
 <link rel="preload" href="/assets/fonts/archivo-latin-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/style.css">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="RedactOffline">
-<meta property="og:title" content="How RedactOffline Finds and Removes Text From Photos">
-<meta property="og:description" content="Apple Vision detection, typed PII classification, and a pixel-flattening export pipeline — explained with the actual APIs involved.">
+<meta property="og:title" content="How RedactOffline finds and covers text on iPhone">
+<meta property="og:description" content="How RedactOffline recognizes text on iPhone and exports edited images and flattened PDF pages.">
 <meta property="og:url" content="https://redactoffline.app/how-it-works/">
 <meta property="og:image" content="https://redactoffline.app/assets/img/og-image.png">
 <meta property="og:image:alt" content="RedactOffline wordmark next to a mock screenshot with two lines of text redacted with a solid black bar.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="How RedactOffline Finds and Removes Text From Photos">
-<meta name="twitter:description" content="Apple Vision detection, typed PII classification, and a pixel-flattening export pipeline — explained with the actual APIs involved.">
+<meta name="twitter:title" content="How RedactOffline finds and covers text on iPhone">
+<meta name="twitter:description" content="How RedactOffline recognizes text on iPhone and exports edited images and flattened PDF pages.">
 <meta name="twitter:image" content="https://redactoffline.app/assets/img/og-image.png">
 <script type="application/ld+json">
 { "@context": "https://schema.org", "@type": "WebSite", "name": "RedactOffline", "url": "https://redactoffline.app/" }
@@ -29,11 +29,11 @@
 {
   "@context": "https://schema.org",
   "@type": "Article",
-  "headline": "How RedactOffline Finds and Removes Text From Photos",
-  "description": "How RedactOffline detects text with Apple Vision, classifies it into typed PII categories, and permanently flattens redactions into the exported image.",
+  "headline": "How RedactOffline finds and covers text on iPhone",
+  "description": "How RedactOffline recognizes text on iPhone and exports edited images and flattened PDF pages.",
   "url": "https://redactoffline.app/how-it-works/",
   "datePublished": "2026-08-06",
-  "dateModified": "2026-08-06",
+  "dateModified": "2026-11-30",
   "author": { "@type": "Person", "name": "Timur Mustafin" },
   "publisher": { "@type": "Person", "name": "Timur Mustafin" }
 }
@@ -55,56 +55,18 @@
 
 <main>
   <div class="wrap narrow prose">
-    <h1>How RedactOffline finds and removes text from photos</h1>
-    <p class="byline">Last updated: <span class="last-updated">August 6, 2026</span></p>
-    <p class="lede">RedactOffline reads text out of a photo using Apple's Vision framework, sorts what it finds into typed categories like phone number or IBAN, and then permanently overwrites the pixels in those regions when you redact. There's no server involved at any step — detection, classification, and the final export all run in the app, on the phone, with no network calls.</p>
-
-    <div class="summary">
-      <p>Summary:</p>
-      <ul>
-        <li>Text detection uses Apple's Vision framework (<code>VNRecognizeTextRequest</code>), not a custom OCR model or a third-party library.</li>
-        <li>An on-device classifier sorts recognized text into typed categories, validating credit card numbers with the Luhn algorithm and IBANs with the mod-97 checksum.</li>
-        <li>On iOS 26 and later, an additional Apple Intelligence pass can flag more categories, such as dates of birth and national ID numbers; below iOS 26 the app relies on the classifier alone.</li>
-        <li>Every redaction style — solid fill, which is free, and blur and pixelate, which the one-time purchase unlocks — is rendered through <code>CIContext.createCGImage</code>, which flattens the result into a new single-plane bitmap with no separate, removable redaction layer.</li>
-        <li>The exported image is a freshly built file; the app has no network code, so nothing about the photo or its text is ever transmitted anywhere.</li>
-      </ul>
-    </div>
-
-    <h2>Apple’s Vision framework does the reading</h2>
-    <p>Apple's <a href="https://developer.apple.com/documentation/vision" target="_blank" rel="noopener">Vision framework</a>, specifically <a href="https://developer.apple.com/documentation/vision/vnrecognizetextrequest" target="_blank" rel="noopener"><code>VNRecognizeTextRequest</code></a>. This is the same underlying technology behind Apple's <a href="https://support.apple.com/en-us/120004" target="_blank" rel="noopener">Live Text</a> feature. RedactOffline runs the request in <code>.accurate</code> recognition mode when you actually redact an image, and in the faster <code>.fast</code> mode for the live preview while you're framing a photo, so the interface stays responsive without sacrificing accuracy on the result that matters. There is no Core ML model bundled with the app and no third-party OCR library — Vision does the recognition work.</p>
-
-    <h2>Checksums decide what a number actually is</h2>
-    <p>An on-device classifier looks at each recognized text region and sorts it into a typed category: email address, link, phone number, street address, person name, credit card number, IBAN, or a passport/ID machine-readable zone (MRZ). Credit card numbers are checked against the <strong>Luhn algorithm</strong>, the same checksum used to validate card numbers before submission. IBANs are checked against the <strong>mod-97</strong> checksum defined in the IBAN standard. Both checks reduce false positives — a random 16-digit number that fails Luhn isn't flagged as a card number. You can also add your own custom terms — a name, a project codename, an internal account number — and the app will look for exact matches on every photo you open.</p>
-    <p>On an iPhone running <strong>iOS 26 or later</strong>, an additional Apple Intelligence pass adds detection for a few more categories: date of birth, national ID number, username, and a general "other sensitive" bucket. Below iOS 26, that pass doesn't run, and the app relies on the on-device classifier alone — detection still works, just without those extra categories.</p>
-
-    <h2>Redacting rewrites the pixels, it doesn’t cover them</h2>
-    <p>There are three redaction styles: <strong>solid fill</strong>, included in the free version, and <strong>blur</strong> and <strong>pixelate</strong>, which are unlocked by the one-time $6.99 purchase. All three go through the same rendering step: <a href="https://developer.apple.com/documentation/coreimage/cicontext/createcgimage(_:from:)" target="_blank" rel="noopener"><code>CIContext.createCGImage</code></a>, which renders a Core Image pipeline into a brand-new <code>CGImage</code> — a single flat bitmap. Solid fill composites a <code>CIConstantColorGenerator</code> over the selected region. Blur and pixelate blend a filtered copy of the image through a mask covering the same region. Either way, the output is one flattened image with new pixel values baked in — there's no separate "redaction layer" sitting on top of the original that could later be hidden, moved, or deleted. See <a href="/why-blurred-screenshots-can-be-unredacted/">why blurred screenshots can be unredacted</a> for what that flattening does and doesn't guarantee against.</p>
-    <p>The unredacted original stays only in memory, as <code>Data</code> held by the editing session, for as long as you're working on that photo. It's not written into the exported file and isn't recoverable from it.</p>
-
-    <h2>Every export builds a new file</h2>
-    <p>Three export paths, all producing a new file:</p>
-    <ul>
-      <li><strong>Save to Photos</strong> uses <a href="https://developer.apple.com/documentation/photokit/phassetchangerequest" target="_blank" rel="noopener"><code>PHAssetChangeRequest</code></a> to add the redacted image as a new asset in your library. The original photo, if it's also in your library, is untouched.</li>
-      <li><strong>Share</strong> hands the image to <a href="https://developer.apple.com/documentation/uikit/uiactivityviewcontroller" target="_blank" rel="noopener"><code>UIActivityViewController</code></a>, the same system share sheet used across iOS.</li>
-      <li><strong>Copy</strong> puts the image on the system pasteboard.</li>
-    </ul>
-    <p>The export path builds a fresh <code>UIImage</code> from the re-rendered <code>CGImage</code>; it doesn't carry forward the original file's <code>CGImageSource</code> metadata dictionary. In practice, that means location and camera metadata (EXIF/GPS) from the original photo are not carried into the redacted image — it's a side effect of rebuilding the image from scratch, not a separate "strip metadata" step. RedactOffline doesn't explicitly re-encode or recompress the image either; the final file format (typically HEIC or JPEG) and compression are decided by Photos or whatever app receives the share, based on your system settings.</p>
-
-    <h2>Nothing touches the network</h2>
-    <p>There are zero network calls anywhere in the codebase. There's no analytics SDK, no crash reporter, and no telemetry. The app's <code>PrivacyInfo.xcprivacy</code> file declares no tracking and no collected data types; the only declared API-access reason in the whole app is for reading UserDefaults. The single exception to "no contact with any Apple service" is StoreKit 2, used for the one-time Pro purchase — that's the only network-capable code path in the app, and it only runs when you choose to buy.</p>
-
-    <div class="limits">
-      <h2>Limitations</h2>
-      <ul>
-        <li>iPhone only — no iPad, Mac, or Android build.</li>
-        <li>Requires iOS 16.0 or later; the Apple Intelligence detection pass requires iOS 26+.</li>
-        <li>Detects text, not faces. RedactOffline does not do face detection or face blurring.</li>
-        <li>Images only — no PDF support, no video support.</li>
-        <li>Automatic language detection covers English (en-US) and German (de-DE) by default; Dutch (nl-NL) is added at runtime if the device has the Dutch Vision model installed.</li>
-      </ul>
-    </div>
-
-    <p>If you'd rather see this from the other end — what you actually tap, and how to do it without opening the app at all — the <a href="/how-to-remove-personal-information-from-a-screenshot-on-iphone/">step-by-step guide</a> covers both routes.</p>
+    <h1>How RedactOffline finds and covers text</h1>
+<p class="lede">Open a photo, scan a sheet of paper or import a PDF. Recognition and editing run on your iPhone.</p>
+    <h2>Find the words</h2>
+    <p>RedactOffline uses Apple’s Vision framework to recognize words on the page. Tap a word to select it, swipe across several words, or use Auto-hide to select likely sensitive details. The on-device classifier checks for patterns such as email addresses, telephone numbers, payment cards and IBANs. You can also save your own words for repeated use.</p>
+    <p>An optional detection model can help find sensitive text in context. If you choose it, the app connects to GitHub to download the files. The model runs locally and receives your text on the device.</p>
+    <h2>Decide what to cover</h2>
+    <p>Review Auto-hide’s suggestions and add or remove selections yourself. Choose Solid for private details. Blur and Pixelate apply filters that leave some structure visible. All three styles are included in the free app.</p>
+    <h2>Export only what you need</h2>
+    <p>Copy an edited image, save it to Photos or open the share sheet. For a PDF, choose Export PDF and select the pages to include. RedactOffline renders each selected page as an image with your redactions applied. The exported PDF has no original selectable text layer.</p>
+    <h2>Return to a project</h2>
+    <p>Your local library can hold the original and your selections so you can reopen a document. To remove its local files, delete the project in the app. The source in Photos or Files and any exported copies are managed separately.</p>
+    <p><a href="/how-to-remove-personal-information-from-a-screenshot-on-iphone/">Read the screenshot guide</a> or <a href="/why-blurred-screenshots-can-be-unredacted/">learn why solid fill is safer than blur</a>.</p>
   </div>
 </main>
 
@@ -119,9 +81,9 @@
         <a href="/privacy/">Privacy</a>
         <a href="/support/">Support</a>
       </nav>
-      <a class="btn-secondary" href="/download/">Get RedactOffline &rarr;</a>
+      <a class="btn-secondary" href="/download/">App Store availability &rarr;</a>
     </div>
-    <p>Published by Timur Mustafin. <a href="mailto:timur@mustafin.dev">timur@mustafin.dev</a>. Last updated <span class="last-updated">August 6, 2026</span>.</p>
+    <p>Published by Timur Mustafin. <a href="mailto:timur@mustafin.dev">timur@mustafin.dev</a>. Last updated <span class="last-updated">November 30, 2026</span>.</p>
   </div>
 </footer>
 </body>

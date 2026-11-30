@@ -33,7 +33,7 @@
   "description": "How RedactOffline compares to Apple Markup, Signal's blur tool, and Redact — and when a different tool is actually the right call.",
   "url": "https://redactoffline.app/alternatives/",
   "datePublished": "2026-08-06",
-  "dateModified": "2026-08-06",
+  "dateModified": "2026-11-30",
   "author": { "@type": "Person", "name": "Timur Mustafin" },
   "publisher": { "@type": "Person", "name": "Timur Mustafin" }
 }
@@ -56,8 +56,8 @@
 <main>
   <div class="wrap narrow prose">
     <h1>RedactOffline alternatives — an honest comparison</h1>
-    <p class="byline">Last updated: <span class="last-updated">August 6, 2026</span></p>
-    <p class="lede">RedactOffline is an iPhone-only text redaction app: no face blurring, no PDF or video support, no Android or desktop version. If you need any of those, a different tool is the right answer, not this one. Below is how it compares to Apple's built-in Markup, Signal's blur tool, and Redact — Censor &amp; Blur Photos, followed by specific cases where you should use something else entirely.</p>
+    <p class="byline">Last updated: <span class="last-updated">November 30, 2026</span></p>
+    <p class="lede">RedactOffline finds text in photos, scans and PDFs on iPhone. Here is how the free 1.0 app compares with Apple Markup, Signal and Redact for everyday editing tasks.</p>
 
     <div class="summary">
       <p>Summary:</p>
@@ -65,27 +65,27 @@
         <li>RedactOffline automatically detects and classifies text (emails, phone numbers, addresses, card numbers, IBANs, MRZ lines); Apple Markup requires you to find and cover everything by hand.</li>
         <li>Apple Markup edits are non-destructive and can be undone with "Revert to Original"; RedactOffline's redactions are flattened into the exported image.</li>
         <li>Signal's blur tool is built for blurring faces before sending a message, on iOS and Android — it isn't a general-purpose text redaction tool.</li>
-        <li>None of the tools compared here handle PDFs or video, and only RedactOffline runs with zero network access by design.</li>
-        <li>For face blurring, PDFs, video, Android, or a non-iPhone platform, see the recommendations below rather than trying to make RedactOffline fit.</li>
+        <li>RedactOffline imports PDFs and lets you export selected pages as a flattened document.</li>
+        <li>For face blurring, video or other platforms, see the recommendations below rather than trying to make RedactOffline fit.</li>
       </ul>
     </div>
 
     <h2>Side by side with the three closest tools</h2>
     <div class="table-scroll">
     <table>
-      <caption>Comparison as of August 2026. Verify current pricing and features on each app's own listing before relying on this table.</caption>
+      <caption>RedactOffline 1.0 compared with third-party information from August 2026. Verify current pricing and features on each app's own listing before relying on this table.</caption>
       <thead>
         <tr><th>Tool</th><th>Platform</th><th>Automatic text detection</th><th>Face blurring</th><th>Redaction persistence</th><th>PDF / video</th><th>Price</th></tr>
       </thead>
       <tbody>
         <tr>
           <td>RedactOffline</td>
-          <td>iPhone, iOS 16+</td>
+          <td>iPhone, iOS 17+</td>
           <td>Yes — typed categories (email, phone, address, name, card, IBAN, MRZ, custom terms)</td>
           <td>No</td>
-          <td>Destructive flatten (solid fill free; blur and pixelate with the one-time purchase)</td>
-          <td>Neither</td>
-          <td>Free with solid fill and 10 lifetime exports; $6.99 one-time adds blur, pixelate, and unlimited exports</td>
+          <td>Flattened export with solid fill, blur or pixelation</td>
+          <td>PDF import and export</td>
+          <td>Free with all three styles and unlimited exports</td>
         </tr>
         <tr>
           <td>Apple Markup</td>
@@ -127,9 +127,6 @@
     <h3>You need to blur or hide faces</h3>
     <p>RedactOffline detects text only — it has no face detection. Signal's built-in blur tool automatically detects and blurs faces before you send a photo, on both iOS and Android, and is a reasonable option even if you're not otherwise using Signal to message the recipient. See <a href="https://signal.org/blog/blur-tools/" target="_blank" rel="noopener">Signal's own writeup</a> of the feature.</p>
 
-    <h3>You need to redact a PDF</h3>
-    <p>RedactOffline works on images, not PDF documents. Apple's Markup can annotate a PDF with a black box, but that box is not flattened into the document the way a real redaction tool works — the underlying text can still be selected and copied out from behind it in many viewers. If you specifically need to redact PDF text, look for a tool built for that use case and confirm it actually removes the underlying text layer, not just draws over it.</p>
-
     <h3>You need to redact a video</h3>
     <p>None of the tools in this comparison handle video, including RedactOffline. You'll need a dedicated video redaction or blurring tool. Video redaction is a meaningfully harder problem than a single image — the tool has to track a region or a face across moving frames, not just flatten one static bitmap — so pay particular attention to whether it processes the file locally or requires an upload before you hand over anything sensitive.</p>
 
@@ -137,13 +134,13 @@
     <p>RedactOffline is iPhone only. Signal's blur tool is available on Android and handles face blurring cross-platform. For automatic text detection and typed PII classification on Android, you'll need to look outside this comparison — nothing covered here fills that gap on Android today.</p>
 
     <h3>You need this on iPad, Mac, or another desktop</h3>
-    <p>RedactOffline doesn't run on iPad or Mac. Apple's Markup is available on all three (iPhone, iPad, Mac) but with the manual-detection and non-destructive-edit tradeoffs described above. Redact — Censor &amp; Blur Photos targets iPad according to its listing; confirm current Mac support directly with the developer before relying on it.</p>
+    <p>This release is for iPhone. Apple’s Markup is also available on iPad and Mac. Redact — Censor &amp; Blur Photos lists iPad support.</p>
 
     <div class="limits">
       <h2>Limitations</h2>
       <ul>
-        <li>This comparison reflects publicly available information about each tool as of August 2026 and may be out of date by the time you read it — verify pricing and features on the current listing.</li>
-        <li>RedactOffline itself: iPhone only, iOS 16.0+, text detection only (no faces), no PDF or video support.</li>
+        <li>Details about other tools reflect publicly available information as of August 2026 and may be out of date by the time you read it — verify pricing and features on the current listing.</li>
+        <li>RedactOffline itself: iPhone only, iOS 17.0+, text detection only (no faces), supports PDFs, no video editing.</li>
       </ul>
     </div>
 
@@ -161,9 +158,9 @@
         <a href="/privacy/">Privacy</a>
         <a href="/support/">Support</a>
       </nav>
-      <a class="btn-secondary" href="/download/">Get RedactOffline &rarr;</a>
+      <a class="btn-secondary" href="/download/">App Store availability &rarr;</a>
     </div>
-    <p>Published by Timur Mustafin. <a href="mailto:timur@mustafin.dev">timur@mustafin.dev</a>. Last updated <span class="last-updated">August 6, 2026</span>.</p>
+    <p>Published by Timur Mustafin. <a href="mailto:timur@mustafin.dev">timur@mustafin.dev</a>. Last updated <span class="last-updated">November 30, 2026</span>.</p>
   </div>
 </footer>
 </body>

@@ -3,23 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RedactOffline — Remove Text From Photos on iPhone</title>
-<meta name="description" content="RedactOffline finds text in photos and screenshots and permanently removes it on your iPhone. No uploads, no accounts, no network access.">
+<title>RedactOffline — Redact photos and PDFs on iPhone</title>
+<meta name="description" content="Redact photos, screenshots and PDFs on your iPhone. Select sensitive text, review your edits and share a flattened copy. Free with unlimited exports.">
 <link rel="canonical" href="https://redactoffline.app/">
 <link rel="preload" href="/assets/fonts/archivo-latin-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/style.css">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="RedactOffline">
-<meta property="og:title" content="RedactOffline — Remove Text From Photos on iPhone">
-<meta property="og:description" content="Finds text in photos and screenshots and permanently removes it on-device. No uploads, no accounts, no network access.">
+<meta property="og:title" content="RedactOffline — Redact photos and PDFs on iPhone">
+<meta property="og:description" content="Redact photos, screenshots and PDFs on your iPhone. Select sensitive text, review your edits and share a flattened copy. Free with unlimited exports.">
 <meta property="og:url" content="https://redactoffline.app/">
 <meta property="og:image" content="https://redactoffline.app/assets/img/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="RedactOffline wordmark next to a mock screenshot with two lines of text redacted with a solid black bar.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="RedactOffline — Remove Text From Photos on iPhone">
-<meta name="twitter:description" content="Finds text in photos and screenshots and permanently removes it on-device. No uploads, no accounts, no network access.">
+<meta name="twitter:title" content="RedactOffline — Redact photos and PDFs on iPhone">
+<meta name="twitter:description" content="Redact photos, screenshots and PDFs on your iPhone. Select sensitive text, review your edits and share a flattened copy. Free with unlimited exports.">
 <meta name="twitter:image" content="https://redactoffline.app/assets/img/og-image.png">
 <script type="application/ld+json">
 {
@@ -27,7 +27,7 @@
   "@type": "WebSite",
   "name": "RedactOffline",
   "url": "https://redactoffline.app/",
-  "description": "RedactOffline finds text in photos and screenshots and permanently removes it on an iPhone, entirely on-device."
+  "description": "Redact photos, screenshots and PDFs on your iPhone. Select sensitive text, review your edits and share a flattened copy. Free with unlimited exports."
 }
 </script>
 <script type="application/ld+json">
@@ -44,34 +44,25 @@
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   "name": "RedactOffline",
+  "softwareVersion": "1.0",
   "applicationCategory": "UtilitiesApplication",
-  "operatingSystem": "iOS 16.0 or later",
-  "author": { "@type": "Person", "name": "Timur Mustafin" },
-  "offers": [
-    {
-      "@type": "Offer",
-      "name": "Free",
-      "price": "0",
-      "priceCurrency": "USD",
-      "description": "Free to download. Includes solid-fill redaction, automatic detection, the Share Extension, and 10 lifetime redacted exports."
-    },
-    {
-      "@type": "Offer",
-      "name": "Pro",
-      "price": "6.99",
-      "priceCurrency": "USD",
-      "description": "One-time in-app purchase. Unlocks the blur and pixelate redaction styles and removes the export limit. Not a subscription."
-    }
-  ],
+  "operatingSystem": "iOS 17.0 or later",
+  "author": {
+    "@type": "Person",
+    "name": "Timur Mustafin"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Redact photos, screenshots and PDFs on your iPhone. Select sensitive text, review your edits and share a flattened copy. Free with unlimited exports.",
   "featureList": [
-    "On-device text detection using Apple Vision (VNRecognizeTextRequest)",
-    "Typed PII detection: email, phone number, address, person name, link, credit card number, IBAN, passport/ID machine-readable zone",
-    "Custom user-defined terms to redact",
-    "Destructive solid-fill redaction, included free",
-    "Blur and pixelate redaction styles, unlocked by the one-time Pro purchase",
-    "System Share Extension for redacting images shared in from other apps",
-    "Batch import and redaction of multiple photos",
-    "No network access, no analytics, no accounts"
+    "On-device text recognition and redaction",
+    "Solid fill, blur and pixelation",
+    "Selected-page flattened PDF export",
+    "Image Share Extension",
+    "Custom words and unlimited exports"
   ]
 }
 </script>
@@ -90,202 +81,60 @@
   </div>
 </header>
 
-<main>
-  <section class="hero">
-    <div class="wrap">
-      <h1>Redact <span class="redact-bar">private data</span> before you share it.</h1>
-      <p class="lede">An iPhone app that finds the text in your photos and screenshots — names, addresses, card numbers, IBANs — and permanently removes it. Detection and redaction both run on the phone. There is no server to send anything to.</p>
-      <div class="cta-row">
-        <a class="btn-primary" href="/download/">Get RedactOffline</a>
-        <span class="cta-note">Free to start &middot; iPhone &middot; iOS 16+</span>
-      </div>
-    </div>
-  </section>
-
-  <section class="tight">
-    <div class="wrap">
-      <figure>
-        <div class="demo">
-          <div>
-            <p class="demo-label">Detected</p>
-            <img src="/assets/img/demo-detected.svg" width="720" height="480" alt="A payment confirmation screenshot. Four regions are outlined and labelled by the detector: the recipient's name, an IBAN, an email address, and a mobile number. The amount and date are not outlined.">
-          </div>
-          <div>
-            <p class="demo-label">Exported</p>
-            <img src="/assets/img/demo-redacted.svg" width="720" height="480" alt="The same screenshot after export. The name, IBAN, email address and mobile number are covered by solid black bars; the amount and date are still readable.">
-          </div>
+<main class="release-home">
+  <section class="release-hero">
+    <div class="wrap release-hero-grid">
+      <div class="release-intro">
+        <h1>Share the update.<br><span class="redact-bar">Hide the address.</span></h1>
+        <p class="lede">Cover private details in photos, screenshots and PDFs before you share them. RedactOffline finds the text on your iPhone. You choose what goes in the copy.</p>
+        <div class="release-actions">
+          <a class="btn-primary" href="/download/">App Store availability</a>
+          <a class="btn-secondary" href="#screenshots">See screenshots &darr;</a>
         </div>
-        <figcaption>Synthetic data throughout — the name, IBAN, email and number are invented. The bars are painted into a new bitmap, not laid over the old one.</figcaption>
+        <p class="cta-note">Free &middot; iPhone &middot; iOS 17 or later</p>
+      </div>
+      <figure class="release-player">
+        <video controls playsinline preload="none" width="640" height="1386" poster="/assets/release/preview-poster.webp" aria-label="RedactOffline iPhone demo showing an order confirmation being redacted and exported" aria-describedby="demo-description">
+          <source src="/assets/release/preview.mp4" type="video/mp4">
+          <a href="/assets/release/preview.mp4">Watch the iPhone demo</a>
+        </video>
+        <figcaption id="demo-description">19-second preview &middot; Auto-hide, review, export</figcaption>
       </figure>
     </div>
   </section>
 
-  <section>
+  <section id="screenshots" class="release-gallery">
     <div class="wrap">
-      <div class="section-title">
-        <h2>Everything stays on your phone</h2>
-        <p>Detection and redaction run through Apple's Vision and Core Image frameworks. No image, no detected text, and no redaction choice ever leaves the device.</p>
+      <h2>From original to redacted copy</h2>
+      <div class="release-shots">
+        <figure>
+          <img src="/assets/release/02-find-sensitive-text.webp" width="600" height="1304" loading="lazy" alt="RedactOffline with Auto-hide suggestions on a sample delivery confirmation.">
+          <figcaption>Tap a word, swipe across a line, or let Auto-hide suggest sensitive text. Review each selection.</figcaption>
+        </figure>
+        <figure>
+          <img src="/assets/release/03-choose-pages.webp" width="600" height="1304" loading="lazy" alt="The PDF export screen with page thumbnails and checkmarks for selected pages.">
+          <figcaption>Pick the PDF pages you need. Each exported page is a flattened image with your edits applied.</figcaption>
+        </figure>
+        <figure>
+          <img src="/assets/release/05-export.webp" width="600" height="1304" loading="lazy" alt="The iPhone export menu with choices to save, copy or share the edited result.">
+          <figcaption>Copy a redacted image, save it to Photos, or choose where to send it from the share sheet.</figcaption>
+        </figure>
       </div>
+    </div>
+  </section>
+
+  <section class="release-details">
+    <div class="wrap">
+      <h2>Included in the free iPhone app</h2>
       <div class="feature-grid">
-        <div class="feature">
-          <h3>Tap to redact</h3>
-          <p>Import a photo or a screenshot and every line of text it finds is outlined. Tap the parts you want gone.</p>
-        </div>
-        <div class="feature">
-          <h3>Auto-hide sensitive text</h3>
-          <p>One tap finds and covers names, emails, phone numbers, addresses, links, card numbers, IBANs, and passport or ID machine-readable zones.</p>
-        </div>
-        <div class="feature">
-          <h3>Three redaction styles</h3>
-          <p>Solid fill, pixelate, or blur. Solid fill is included free; the other two come with the one-time purchase.</p>
-        </div>
-        <div class="feature">
-          <h3>Works from any app</h3>
-          <p>Share an image in from Photos or Safari, redact it, and send the result straight back out without opening the app first.</p>
-        </div>
-        <div class="feature">
-          <h3>Your own dictionary</h3>
-          <p>Add terms you always want covered — a project codename, an account number, a name — and they are found on every photo from then on.</p>
-        </div>
-        <div class="feature">
-          <h3>No accounts, no setup</h3>
-          <p>Nothing to sign in to. Open it, pick a photo, redact.</p>
-        </div>
+        <div class="feature"><h3>Unlimited exports</h3><p>Use solid fill for private details. Adjustable blur and pixelation are also included for visual edits.</p></div>
+        <div class="feature"><h3>Photos, scans and PDFs</h3><p>Start with a screenshot, scan a paper document, or import a PDF. Reopen local projects to adjust your selections.</p></div>
+        <div class="feature"><h3>Redact from the share sheet</h3><p>In Photos or another app, share an image to RedactOffline to start editing it.</p></div>
+        <div class="feature"><h3>Words you hide often</h3><p>Add a name or reference you use regularly. RedactOffline can select it again when it appears in another document.</p></div>
+        <div class="feature"><h3>On-device editing</h3><p>Text recognition, redaction and export work offline. An additional detection model is available to download and runs locally.</p></div>
+        <div class="feature"><h3>Your choice of destination</h3><p>Work without an account. Your source stays in Photos or Files, and you choose where each redacted copy goes.</p></div>
       </div>
-      <p class="note">Card numbers are validated with the Luhn algorithm and IBANs with the mod-97 checksum, so a long number that isn't one won't be mistaken for one. On iPhones running iOS 26 or later, an additional Apple Intelligence pass can also flag dates of birth, national ID numbers, and usernames. Automatic language detection covers English and German by default, and Dutch when the device has the Dutch Vision model installed. The <a href="/how-it-works/">technical detail is here</a>.</p>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap">
-      <div class="section-title">
-        <h2>Three steps, no round trip</h2>
-      </div>
-      <ol class="steps">
-        <li class="step">
-          <h3>Import</h3>
-          <p>Choose a photo, take one, or share it in from another app. Several at once, if you want.</p>
-        </li>
-        <li class="step">
-          <h3>Redact</h3>
-          <p>Accept what the detector found, remove what you don't want covered, or select text it missed by hand.</p>
-        </li>
-        <li class="step">
-          <h3>Export</h3>
-          <p>Save, share, or copy the redacted copy. The original in your library is never modified.</p>
-        </li>
-      </ol>
-      <p class="section-action"><a href="/how-to-remove-personal-information-from-a-screenshot-on-iphone/">Full step-by-step, with the Share Extension route</a></p>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap">
-      <div class="section-title">
-        <h2>Three times this week you should have used it</h2>
-      </div>
-      <ul class="scenarios">
-        <li>
-          <h3>Pasting a screenshot into an LLM</h3>
-          <p>You crop to the error message, but the tab bar, the account name, and half an email thread come along with it. <a href="/before-you-paste-a-screenshot-into-chatgpt/">What actually leaks when you upload a screenshot to a chat product</a>.</p>
-        </li>
-        <li>
-          <h3>Sending a bank statement to your accountant</h3>
-          <p>They need the transactions. They don't need the full account number, and neither does whichever mail provider stores the attachment.</p>
-        </li>
-        <li>
-          <h3>Filing a bug report with a customer in the frame</h3>
-          <p>The screenshot that proves the bug also carries a real person's name and address into a ticket that half the company can read.</p>
-        </li>
-      </ul>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap">
-      <div class="objection">
-        <h2>&ldquo;Can't I just use Markup?&rdquo;</h2>
-        <p>For a quick scribble, yes. Markup is free, built in, and already on your phone. Two things it won't do: it finds nothing for you — every region is drawn by hand, so anything you don't notice stays in the image — and a photo edited in Photos keeps its original, recoverable through Revert to Original.</p>
-        <p><a href="/redactoffline-vs-apple-markup/">The full comparison, including when Markup is the better answer</a></p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section-dark">
-    <div class="wrap">
-      <div class="section-title">
-        <h2>Don't take the privacy claim on faith</h2>
-        <p>&ldquo;It never uploads anything&rdquo; is the entire product, and an assertion is worth very little. Here is how to check it yourself.</p>
-      </div>
-      <ul class="proof-list">
-        <li>
-          <strong>Turn on airplane mode</strong>
-          <span>Every part of the app behaves identically with the radios off. Detection, redaction, and export are local operations; nothing waits on a response.</span>
-        </li>
-        <li>
-          <strong>Read the App Store privacy label</strong>
-          <span>It declares no data collection at all — no identifiers, no usage data, no diagnostics. That label is a binding statement to Apple, not marketing copy.</span>
-        </li>
-        <li>
-          <strong>The only network-capable path is StoreKit</strong>
-          <span>There are no network calls in the codebase. The one Apple service it talks to is StoreKit, for the one-time purchase, and photos are not part of that exchange.</span>
-        </li>
-      </ul>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap">
-      <div class="section-title">
-        <h2>What it can't do</h2>
-      </div>
-      <div class="limits">
-        <ul>
-          <li>iPhone only — no iPad, no Mac, no Android.</li>
-          <li>Requires iOS 16.0 or later; Apple Intelligence detection requires iOS 26+.</li>
-          <li>Finds text, not faces — it does not detect or blur faces.</li>
-          <li>Images only — no PDF support, no video support.</li>
-          <li>Automatic language detection covers English and German by default, with Dutch added when the device has the Dutch Vision model installed.</li>
-          <li>Blur and pixelate are baked into a new bitmap rather than left as a removable overlay, which is more than most tools do — but at pixel level both remain, in principle, reversible with enough effort. Solid fill isn't. <a href="/why-blurred-screenshots-can-be-unredacted/">Why that matters</a>.</li>
-        </ul>
-        <p class="limits-note">If you need face blurring, PDF redaction, or a platform that isn't an iPhone, <a href="/alternatives/">the alternatives page</a> says so plainly, including the cases where a different tool is the right call.</p>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap">
-      <div class="section-title">
-        <h2>$6.99 once. Not $6.99 a month.</h2>
-        <p>The safest redaction style is the free one. The purchase buys the cosmetic styles and removes the export limit.</p>
-      </div>
-      <div class="pricing-grid">
-        <div class="plan">
-          <h3>Free</h3>
-          <p class="price">$0<small>no account, no trial period</small></p>
-          <ul>
-            <li>Solid fill redaction — the destructive one</li>
-            <li>Automatic typed detection</li>
-            <li>Custom terms and batch import</li>
-            <li>Share Extension</li>
-            <li>10 redacted exports, lifetime</li>
-          </ul>
-        </div>
-        <div class="plan plan-pro">
-          <h3>Pro</h3>
-          <p class="price">$6.99<small>one-time in-app purchase</small></p>
-          <ul>
-            <li>Everything in Free</li>
-            <li>Blur and pixelate styles</li>
-            <li>Unlimited exports</li>
-            <li>Paid once — there is no subscription</li>
-          </ul>
-        </div>
-      </div>
-      <div class="cta-row">
-        <a class="btn-primary" href="/download/">Get RedactOffline</a>
-        <span class="cta-note">Free to start &middot; iPhone &middot; iOS 16+</span>
-      </div>
+      <p class="release-links"><a href="/how-it-works/">How redaction works</a> &middot; <a href="/privacy/">Read the privacy policy</a></p>
     </div>
   </section>
 </main>
@@ -301,9 +150,9 @@
         <a href="/privacy/">Privacy</a>
         <a href="/support/">Support</a>
       </nav>
-      <a class="btn-secondary" href="/download/">Get RedactOffline &rarr;</a>
+      <a class="btn-secondary" href="/download/">App Store availability &rarr;</a>
     </div>
-    <p>Published by Timur Mustafin. <a href="mailto:timur@mustafin.dev">timur@mustafin.dev</a>. Last updated <span class="last-updated">August 6, 2026</span>.</p>
+    <p>Published by Timur Mustafin. <a href="mailto:timur@mustafin.dev">timur@mustafin.dev</a>. Last updated <span class="last-updated">November 30, 2026</span>.</p>
   </div>
 </footer>
 </body>

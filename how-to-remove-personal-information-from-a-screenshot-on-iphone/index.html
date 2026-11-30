@@ -32,13 +32,13 @@
   "name": "How to remove personal information from a screenshot on iPhone",
   "description": "Redact text in a screenshot using the RedactOffline app, entirely on-device.",
   "datePublished": "2026-08-06",
-  "dateModified": "2026-08-06",
+  "dateModified": "2026-11-30",
   "step": [
     { "@type": "HowToStep", "position": 1, "name": "Open RedactOffline", "text": "Open the RedactOffline app on your iPhone." },
     { "@type": "HowToStep", "position": 2, "name": "Import the screenshot", "text": "Import the screenshot from your photo library, take a new photo, or import several at once with batch import." },
     { "@type": "HowToStep", "position": 3, "name": "Review the detected regions", "text": "Review the automatically detected text regions, each labeled by type, such as email, phone number, address, or credit card number." },
     { "@type": "HowToStep", "position": 4, "name": "Adjust the selection", "text": "Tap to accept or remove any detected region, or manually select additional text the detector missed." },
-    { "@type": "HowToStep", "position": 5, "name": "Choose a redaction style", "text": "Choose solid fill for anything sensitive. Blur and pixelate, which the one-time purchase unlocks, suit lower-stakes content." },
+    { "@type": "HowToStep", "position": 5, "name": "Choose a redaction style", "text": "Choose solid fill for anything sensitive. Blur and pixelation are included for visual edits." },
     { "@type": "HowToStep", "position": 6, "name": "Export the redacted image", "text": "Export by saving to Photos, sharing, or copying to the pasteboard. The original photo is never modified." }
   ]
 }
@@ -61,7 +61,7 @@
 <main>
   <div class="wrap narrow prose">
     <h1>How to remove personal information from a screenshot on iPhone</h1>
-    <p class="byline">Last updated: <span class="last-updated">August 6, 2026</span></p>
+    <p class="byline">Last updated: <span class="last-updated">November 30, 2026</span></p>
     <p class="lede">Open the screenshot in RedactOffline, let it automatically detect text like phone numbers and addresses, choose which regions to redact and with which style, then export. You can also skip opening the app entirely and redact a screenshot straight from the Share sheet in Photos, Messages, or Safari, using RedactOffline's Share Extension. Both paths run entirely on the device, with no upload step.</p>
 
     <div class="summary">
@@ -81,7 +81,7 @@
       <li>Import the screenshot from your photo library, take a new photo, or import several at once with batch import.</li>
       <li>Review the automatically detected text regions, each labeled by type, such as email, phone number, address, or credit card number.</li>
       <li>Tap to accept or remove any detected region, or manually select additional text the detector missed.</li>
-      <li>Choose solid fill for anything sensitive. Blur and pixelate, which the one-time purchase unlocks, suit lower-stakes content.</li>
+      <li>Choose solid fill for anything sensitive. Blur and pixelation are included for visual edits.</li>
       <li>Export by saving to Photos, sharing, or copying to the pasteboard. The original photo is never modified.</li>
     </ol>
 
@@ -99,7 +99,7 @@
     <p>The bigger issue is that Markup edits are non-destructive by design. A black box you draw over a phone number can be removed later by anyone with access to the photo, using Apple's own <a href="https://support.apple.com/guide/iphone/undo-and-revert-photo-edits-iph2413db0ab/ios" target="_blank" rel="noopener">"Revert to Original"</a> feature — no special software required, just the Edit screen. That makes Markup fine for casual annotation, but not something to rely on when the box is covering information you actually need hidden. See <a href="/redactoffline-vs-apple-markup/">RedactOffline vs Apple Markup</a> for a direct comparison.</p>
 
     <h2>Which redaction style should I actually pick?</h2>
-    <p>Solid fill for anything that matters — card numbers, ID numbers, addresses, full names attached to sensitive content. Blur and pixelate are flattened into the image too, so they can't be casually reverted the way Markup's black box can, but they're not equivalent to solid fill: pixel-level blur and pixelation are, in principle, reversible with the right tools, and text is an easier target for that kind of attack than most photos. The full explanation is on <a href="/why-blurred-screenshots-can-be-unredacted/">why blurred screenshots can be unredacted</a>. Worth knowing before you weigh the purchase: solid fill is the free style, and it's the one to use when it matters.</p>
+    <p>Solid fill for anything that matters — card numbers, ID numbers, addresses, full names attached to sensitive content. Blur and pixelate are flattened into the image too, so they can't be casually reverted the way Markup's black box can, but they're not equivalent to solid fill: pixel-level blur and pixelation are, in principle, reversible with the right tools, and text is an easier target for that kind of attack than most photos. The full explanation is on <a href="/why-blurred-screenshots-can-be-unredacted/">why blurred screenshots can be unredacted</a>.</p>
 
     <h2>Do I need an internet connection to redact a screenshot?</h2>
     <p>No. Detection and redaction both run on the device using Apple's Vision framework — see <a href="/how-it-works/">how it works</a>. RedactOffline has no network code for this process; the screenshot never leaves your iPhone.</p>
@@ -121,9 +121,9 @@
     <div class="limits">
       <h2>Limitations</h2>
       <ul>
-        <li>iPhone only, requires iOS 16.0 or later.</li>
+        <li>iPhone only, requires iOS 17.0 or later.</li>
         <li>Detects text, not faces — there's no face-blurring feature.</li>
-        <li>Works on images; there's no PDF or video support.</li>
+        <li>Supports photos, scans and PDFs.</li>
         <li>The Share Extension accepts up to three images per share.</li>
         <li>Automatic language detection covers English and German by default, with Dutch added if the device has the Dutch Vision model installed.</li>
       </ul>
@@ -143,9 +143,9 @@
         <a href="/privacy/">Privacy</a>
         <a href="/support/">Support</a>
       </nav>
-      <a class="btn-secondary" href="/download/">Get RedactOffline &rarr;</a>
+      <a class="btn-secondary" href="/download/">App Store availability &rarr;</a>
     </div>
-    <p>Published by Timur Mustafin. <a href="mailto:timur@mustafin.dev">timur@mustafin.dev</a>. Last updated <span class="last-updated">August 6, 2026</span>.</p>
+    <p>Published by Timur Mustafin. <a href="mailto:timur@mustafin.dev">timur@mustafin.dev</a>. Last updated <span class="last-updated">November 30, 2026</span>.</p>
   </div>
 </footer>
 </body>

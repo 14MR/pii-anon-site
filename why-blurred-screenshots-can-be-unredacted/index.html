@@ -33,7 +33,7 @@
   "description": "Most apps' blur is a removable overlay, not a deletion. Why that matters, what a destructive flatten changes, and why solid fill still beats blur.",
   "url": "https://redactoffline.app/why-blurred-screenshots-can-be-unredacted/",
   "datePublished": "2026-08-06",
-  "dateModified": "2026-08-06",
+  "dateModified": "2026-11-30",
   "author": { "@type": "Person", "name": "Timur Mustafin" },
   "publisher": { "@type": "Person", "name": "Timur Mustafin" }
 }
@@ -56,7 +56,7 @@
 <main>
   <div class="wrap narrow prose">
     <h1>Can someone recover text from a blurred screenshot?</h1>
-    <p class="byline">Last updated: <span class="last-updated">August 6, 2026</span></p>
+    <p class="byline">Last updated: <span class="last-updated">November 30, 2026</span></p>
     <p class="lede">Often, yes. In most photo and markup apps, the blur or black box you draw is a separate editable layer sitting on top of the original image — remove the layer, or revert the edit, and the original text is back, unchanged. A tool that flattens the blur into the actual pixels closes that specific hole. It does not, on its own, make blur as safe as a solid fill: pixel-level blurring and pixelation are known to be reversible in principle, and screenshots of text are an easier target than most images because the alphabet is small and predictable.</p>
 
     <div class="summary">
@@ -75,7 +75,7 @@
     <p>This is the failure mode that matters most in practice, because it takes zero technical skill to exploit. You don't need to break an encryption scheme or train a model — you need to know that an "undo" or "revert" button exists.</p>
 
     <h2>What's different about a destructive flatten?</h2>
-    <p>RedactOffline renders every redaction — solid fill, blur, or pixelate — through Core Image's <a href="https://developer.apple.com/documentation/coreimage/cicontext/createcgimage(_:from:)" target="_blank" rel="noopener"><code>CIContext.createCGImage</code></a>, which produces a brand-new, single-plane bitmap. There's no redaction layer sitting above the original in the exported file, because there's no layer at all — the pixels in the redacted region are simply different values now, permanently, in the one image that gets saved. See <a href="/how-it-works/">how it works</a> for the specific APIs involved. The unredacted original exists only in memory for the length of the editing session and is never written into the export.</p>
+    <p>RedactOffline renders every redaction — solid fill, blur, or pixelate — through Core Image's <a href="https://developer.apple.com/documentation/coreimage/cicontext/createcgimage(_:from:)" target="_blank" rel="noopener"><code>CIContext.createCGImage</code></a>, which produces a brand-new, single-plane bitmap. There's no redaction layer sitting above the original in the exported file, because there's no layer at all — the pixels in the redacted region are simply different values now, permanently, in the one image that gets saved. See <a href="/how-it-works/">how it works</a> for the specific APIs involved. Local projects can retain the original and your edits. The exported image is a separate, flattened copy.</p>
     <p>That closes the "just hit revert" attack completely. It does not automatically make every redaction style equally safe.</p>
 
     <h2>If the blur is flattened, is it unrecoverable?</h2>
@@ -85,7 +85,7 @@
 
     <h2>So does flattening the blur help at all, or should I just always use solid?</h2>
     <p>It helps, it just doesn't help as much as solid fill. Flattening removes the zero-effort attack — no one can revert or peel off a baked-in blur the way they can with Markup's black box. What's left is a much harder, model-based attack that requires someone to specifically target your image with the right tools and, in most real-world sharing situations, the motivation to bother. That's a meaningfully smaller attack surface than an editable overlay, but it is not the same guarantee as "the original pixels are gone," which is what solid fill actually delivers.</p>
-    <p>Recommending against the two paid redaction styles, in favour of the free one, isn't a hedge — it's the accurate technical position. Use blur or pixelate when you want to obscure something that doesn't carry real risk if it's ever partially reconstructed — a busy background, a logo, something you'd rather not show but wouldn't be harmed by. Use <strong>solid fill</strong> for anything that actually matters: card numbers, ID numbers, addresses, phone numbers, full names tied to sensitive content, MRZ lines on passports or ID cards.</p>
+    <p>Use blur or pixelate when you want to obscure something that doesn't carry real risk if it's ever partially reconstructed — a busy background, a logo, something you'd rather not show but wouldn't be harmed by. Use <strong>solid fill</strong> for anything that actually matters: card numbers, ID numbers, addresses, phone numbers, full names tied to sensitive content, MRZ lines on passports or ID cards.</p>
 
     <h2>What should I actually do before sharing a screenshot?</h2>
     <ol>
@@ -101,7 +101,7 @@
       <ul>
         <li>RedactOffline detects and redacts text, not faces — this page is specifically about text redaction, and none of it applies to face blurring.</li>
         <li>No redaction tool, including this one, can protect information that was already visible before you redacted it — screen recordings, cached copies, or a photo taken of the original before editing are outside any app's control.</li>
-        <li>iPhone only, iOS 16.0 or later. See <a href="/how-it-works/">how it works</a> for the full technical picture.</li>
+        <li>iPhone only, iOS 17.0 or later. See <a href="/how-it-works/">how it works</a> for the full technical picture.</li>
       </ul>
     </div>
 
@@ -119,9 +119,9 @@
         <a href="/privacy/">Privacy</a>
         <a href="/support/">Support</a>
       </nav>
-      <a class="btn-secondary" href="/download/">Get RedactOffline &rarr;</a>
+      <a class="btn-secondary" href="/download/">App Store availability &rarr;</a>
     </div>
-    <p>Published by Timur Mustafin. <a href="mailto:timur@mustafin.dev">timur@mustafin.dev</a>. Last updated <span class="last-updated">August 6, 2026</span>.</p>
+    <p>Published by Timur Mustafin. <a href="mailto:timur@mustafin.dev">timur@mustafin.dev</a>. Last updated <span class="last-updated">November 30, 2026</span>.</p>
   </div>
 </footer>
 </body>

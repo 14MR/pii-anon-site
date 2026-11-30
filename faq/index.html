@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RedactOffline FAQ</title>
-<meta name="description" content="Direct answers about detection, redaction styles, metadata, pricing, and platform support for RedactOffline.">
+<meta name="description" content="Answers about RedactOffline 1.0 for iPhone, including its price, offline operation, PDFs and Share Extension.">
 <link rel="canonical" href="https://redactoffline.app/faq/">
 <link rel="preload" href="/assets/fonts/archivo-latin-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/style.css">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="RedactOffline">
 <meta property="og:title" content="RedactOffline FAQ">
-<meta property="og:description" content="Direct answers about detection, redaction styles, metadata, pricing, and platform support for RedactOffline.">
+<meta property="og:description" content="Answers about RedactOffline 1.0 for iPhone, including its price, offline operation, PDFs and Share Extension.">
 <meta property="og:url" content="https://redactoffline.app/faq/">
 <meta property="og:image" content="https://redactoffline.app/assets/img/og-image.png">
 <meta property="og:image:alt" content="RedactOffline wordmark next to a mock screenshot with two lines of text redacted with a solid black bar.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="RedactOffline FAQ">
-<meta name="twitter:description" content="Direct answers about detection, redaction styles, metadata, pricing, and platform support for RedactOffline.">
+<meta name="twitter:description" content="Answers about RedactOffline 1.0 for iPhone, including its price, offline operation, PDFs and Share Extension.">
 <meta name="twitter:image" content="https://redactoffline.app/assets/img/og-image.png">
 <script type="application/ld+json">
 { "@context": "https://schema.org", "@type": "WebSite", "name": "RedactOffline", "url": "https://redactoffline.app/" }
@@ -30,82 +30,95 @@
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "datePublished": "2026-08-06",
-  "dateModified": "2026-08-06",
+  "dateModified": "2026-11-30",
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "Does RedactOffline upload my photos anywhere?",
-      "acceptedAnswer": { "@type": "Answer", "text": "No. RedactOffline has zero network calls in its codebase — there is no analytics, no crash reporting, and no server component. The only network-capable code path in the app is StoreKit, used solely for the one-time Pro purchase." }
-    },
-    {
-      "@type": "Question",
-      "name": "Does RedactOffline detect faces?",
-      "acceptedAnswer": { "@type": "Answer", "text": "No. RedactOffline detects and redacts text only. It has no face detection and no face-blurring feature." }
-    },
-    {
-      "@type": "Question",
-      "name": "What kinds of text does RedactOffline detect automatically?",
-      "acceptedAnswer": { "@type": "Answer", "text": "The on-device classifier detects email addresses, phone numbers, street addresses, person names, links, credit card numbers, IBANs, and passport or ID machine-readable zones (MRZ). On iPhones running iOS 26 or later, an additional Apple Intelligence pass can also flag dates of birth, national ID numbers, usernames, and other sensitive text." }
-    },
-    {
-      "@type": "Question",
-      "name": "How does RedactOffline validate a credit card number?",
-      "acceptedAnswer": { "@type": "Answer", "text": "It checks the number against the Luhn algorithm, the standard checksum used to validate card numbers, which reduces false positives from random digit strings that happen to be 16 digits long." }
-    },
-    {
-      "@type": "Question",
-      "name": "How does RedactOffline validate an IBAN?",
-      "acceptedAnswer": { "@type": "Answer", "text": "It checks the number against the mod-97 checksum defined in the IBAN standard." }
-    },
-    {
-      "@type": "Question",
-      "name": "Can I add my own custom terms to redact?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Yes. You can add specific terms — a name, a project codename, an account number — and RedactOffline will look for exact matches on every photo you open." }
-    },
-    {
-      "@type": "Question",
-      "name": "What is the difference between solid fill, blur, and pixelate?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Solid fill replaces the selected region with a single flat color, permanently discarding the pixel data underneath. Blur and pixelate apply a filtered version of the image over the region instead, which obscures it visually but preserves more of the underlying structure than solid fill does. Solid fill is included free; blur and pixelate are unlocked by the one-time purchase." }
-    },
-    {
-      "@type": "Question",
-      "name": "Is a blurred region as safe as a solid-filled one?",
-      "acceptedAnswer": { "@type": "Answer", "text": "No. Blur and pixelate are flattened into the exported image so they cannot be casually reverted, but pixel-level blur and pixelation are, in principle, reversible with the right tools, and published research has demonstrated attacks against both. Use solid fill for anything that actually matters." }
-    },
-    {
-      "@type": "Question",
-      "name": "Does redacting a photo change the original in my library?",
-      "acceptedAnswer": { "@type": "Answer", "text": "No. RedactOffline always creates a new image when you export. The original photo is never modified, and the unredacted version exists only in memory for the length of the editing session." }
-    },
-    {
-      "@type": "Question",
-      "name": "Does the exported photo keep the location or camera metadata from the original?",
-      "acceptedAnswer": { "@type": "Answer", "text": "No. The export path builds a new image from the re-rendered result rather than carrying forward the original file's metadata dictionary, so location and camera metadata (EXIF/GPS) from the original photo are not present in the exported file." }
-    },
-    {
-      "@type": "Question",
-      "name": "Do I need an internet connection to use RedactOffline?",
-      "acceptedAnswer": { "@type": "Answer", "text": "No. Text detection and redaction both run entirely on the device using Apple's Vision framework. RedactOffline works the same with the phone in airplane mode." }
-    },
-    {
-      "@type": "Question",
-      "name": "What iPhone models and iOS versions does RedactOffline support?",
-      "acceptedAnswer": { "@type": "Answer", "text": "RedactOffline requires iOS 16.0 or later and runs on iPhone only — there is no iPad, Mac, or Android version. The additional Apple Intelligence detection pass requires iOS 26 or later." }
-    },
-    {
-      "@type": "Question",
-      "name": "What languages does text detection support?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Automatic language detection covers English (en-US) and German (de-DE) by default. Dutch (nl-NL) is added at runtime if the device has the Dutch Vision model installed." }
+      "name": "Does RedactOffline upload my photos or PDFs?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Text recognition and editing run on your iPhone. Your documents, recognized text and edits stay on the device during processing. You choose where to send an exported copy."
+      }
     },
     {
       "@type": "Question",
       "name": "How much does RedactOffline cost?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Free to download. The free version includes automatic detection, custom terms, batch import, the Share Extension, solid-fill redaction, and 10 redacted exports over the lifetime of the install. A one-time $6.99 in-app purchase unlocks the blur and pixelate styles and removes the export limit. There is no subscription. Note that solid fill, the style recommended for anything sensitive, is the free one." }
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Version 1.0 is free. Solid fill, blur, pixelation, PDF export, the Share Extension and unlimited exports are all included."
+      }
     },
     {
       "@type": "Question",
-      "name": "Can RedactOffline redact PDFs or videos?",
-      "acceptedAnswer": { "@type": "Answer", "text": "No. RedactOffline works on photos and screenshots only — there is no PDF support and no video support." }
+      "name": "How do I cover text?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Choose a photo, scan or PDF. Tap a word or swipe over several words to select them. Auto-hide suggests likely sensitive details, including names, addresses and numbers. Check every page before you export."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I add my own words?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Add a name or term that you hide often, and the app can select it when it appears again."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which style should I use for sensitive details?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Choose Solid to replace the selected pixels with a solid fill. Blur and pixelation preserve some visual structure and are suitable for cosmetic edits."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I export a redacted PDF?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Choose Import PDF, open the document and review your selections. Choose Export PDF and select the pages you need. The exported pages are flattened images without the original selectable text layer."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens to the original?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Export creates a separate copy. The source in Photos or Files stays where it was. Your local project may also contain the original document and your edits. You can delete the project in the app."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use RedactOffline from another app?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Share an image from Photos or another app and choose RedactOffline. If it is missing from the first row, open More in the share sheet."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use it offline?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Recognition, editing and export work offline. If you choose the additional detection model, the app downloads it from GitHub. After installation the model runs on your iPhone."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which devices does the iPhone release support?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "RedactOffline 1.0 is designed for iPhone with iOS 17 or later."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can it automatically detect faces or redact videos?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The iPhone app finds text in photos, scans and PDF pages. Automatic face detection and video redaction are outside its scope."
+      }
     }
   ]
 }
@@ -128,56 +141,38 @@
 <main>
   <div class="wrap narrow prose">
     <h1>Frequently asked questions</h1>
-    <p class="byline">Last updated: <span class="last-updated">August 6, 2026</span></p>
-    <p class="lede">Direct answers about how RedactOffline detects text, what it does and doesn't redact, what happens to the original photo, and what it costs.</p>
-
-    <h2>Does RedactOffline upload my photos anywhere?</h2>
-    <p>No. RedactOffline has zero network calls in its codebase — there is no analytics, no crash reporting, and no server component. The only network-capable code path in the app is StoreKit, used solely for the one-time Pro purchase.</p>
-
-    <h2>Does RedactOffline detect faces?</h2>
-    <p>No. RedactOffline detects and redacts text only. It has no face detection and no face-blurring feature.</p>
-
-    <h2>What kinds of text does RedactOffline detect automatically?</h2>
-    <p>The on-device classifier detects email addresses, phone numbers, street addresses, person names, links, credit card numbers, IBANs, and passport or ID machine-readable zones (MRZ). On iPhones running iOS 26 or later, an additional Apple Intelligence pass can also flag dates of birth, national ID numbers, usernames, and other sensitive text.</p>
-
-    <h2>How does RedactOffline validate a credit card number?</h2>
-    <p>It checks the number against the Luhn algorithm, the standard checksum used to validate card numbers, which reduces false positives from random digit strings that happen to be 16 digits long.</p>
-
-    <h2>How does RedactOffline validate an IBAN?</h2>
-    <p>It checks the number against the mod-97 checksum defined in the IBAN standard.</p>
-
-    <h2>Can I add my own custom terms to redact?</h2>
-    <p>Yes. You can add specific terms — a name, a project codename, an account number — and RedactOffline will look for exact matches on every photo you open.</p>
-
-    <h2>What is the difference between solid fill, blur, and pixelate?</h2>
-    <p>Solid fill replaces the selected region with a single flat color, permanently discarding the pixel data underneath. Blur and pixelate apply a filtered version of the image over the region instead, which obscures it visually but preserves more of the underlying structure than solid fill does. Solid fill is included free; blur and pixelate are unlocked by the one-time purchase.</p>
-
-    <h2>Is a blurred region as safe as a solid-filled one?</h2>
-    <p>No. Blur and pixelate are flattened into the exported image so they cannot be casually reverted, but pixel-level blur and pixelation are, in principle, reversible with the right tools, and published research has demonstrated attacks against both. Use solid fill for anything that actually matters.</p>
-    <p class="muted">See <a href="/why-blurred-screenshots-can-be-unredacted/">why blurred screenshots can be unredacted</a> for the full explanation.</p>
-
-    <h2>Does redacting a photo change the original in my library?</h2>
-    <p>No. RedactOffline always creates a new image when you export. The original photo is never modified, and the unredacted version exists only in memory for the length of the editing session.</p>
-
-    <h2>Does the exported photo keep the location or camera metadata from the original?</h2>
-    <p>No. The export path builds a new image from the re-rendered result rather than carrying forward the original file's metadata dictionary, so location and camera metadata (EXIF/GPS) from the original photo are not present in the exported file.</p>
-
-    <h2>Do I need an internet connection to use RedactOffline?</h2>
-    <p>No. Text detection and redaction both run entirely on the device using Apple's Vision framework. RedactOffline works the same with the phone in airplane mode.</p>
-
-    <h2>What iPhone models and iOS versions does RedactOffline support?</h2>
-    <p>RedactOffline requires iOS 16.0 or later and runs on iPhone only — there is no iPad, Mac, or Android version. The additional Apple Intelligence detection pass requires iOS 26 or later.</p>
-
-    <h2>What languages does text detection support?</h2>
-    <p>Automatic language detection covers English (en-US) and German (de-DE) by default. Dutch (nl-NL) is added at runtime if the device has the Dutch Vision model installed.</p>
+<h2>Does RedactOffline upload my photos or PDFs?</h2>
+    <p>Text recognition and editing run on your iPhone. Your documents, recognized text and edits stay on the device during processing. You choose where to send an exported copy.</p>
 
     <h2>How much does RedactOffline cost?</h2>
-    <p>Free to download. The free version includes automatic detection, custom terms, batch import, the Share Extension, solid-fill redaction, and 10 redacted exports over the lifetime of the install. A one-time $6.99 in-app purchase unlocks the blur and pixelate styles and removes the export limit. There is no subscription. Note that solid fill — the style recommended for anything sensitive — is the free one.</p>
+    <p>Version 1.0 is free. Solid fill, blur, pixelation, PDF export, the Share Extension and unlimited exports are all included.</p>
 
-    <h2>Can RedactOffline redact PDFs or videos?</h2>
-    <p>No. RedactOffline works on photos and screenshots only — there is no PDF support and no video support.</p>
-    <p class="muted">See <a href="/alternatives/">alternatives</a> for tools that handle PDFs or video.</p>
+    <h2>How do I cover text?</h2>
+    <p>Choose a photo, scan or PDF. Tap a word or swipe over several words to select them. Auto-hide suggests likely sensitive details, including names, addresses and numbers. Check every page before you export.</p>
 
+    <h2>Can I add my own words?</h2>
+    <p>Yes. Add a name or term that you hide often, and the app can select it when it appears again.</p>
+
+    <h2>Which style should I use for sensitive details?</h2>
+    <p>Choose Solid to replace the selected pixels with a solid fill. Blur and pixelation preserve some visual structure and are suitable for cosmetic edits.</p>
+
+    <h2>How do I export a redacted PDF?</h2>
+    <p>Choose Import PDF, open the document and review your selections. Choose Export PDF and select the pages you need. The exported pages are flattened images without the original selectable text layer.</p>
+
+    <h2>What happens to the original?</h2>
+    <p>Export creates a separate copy. The source in Photos or Files stays where it was. Your local project may also contain the original document and your edits. You can delete the project in the app.</p>
+
+    <h2>Can I use RedactOffline from another app?</h2>
+    <p>Yes. Share an image from Photos or another app and choose RedactOffline. If it is missing from the first row, open More in the share sheet.</p>
+
+    <h2>Can I use it offline?</h2>
+    <p>Yes. Recognition, editing and export work offline. If you choose the additional detection model, the app downloads it from GitHub. After installation the model runs on your iPhone.</p>
+
+    <h2>Which devices does the iPhone release support?</h2>
+    <p>RedactOffline 1.0 is designed for iPhone with iOS 17 or later.</p>
+
+    <h2>Can it automatically detect faces or redact videos?</h2>
+    <p>The iPhone app finds text in photos, scans and PDF pages. Automatic face detection and video redaction are outside its scope.</p>
   </div>
 </main>
 
@@ -192,9 +187,9 @@
         <a href="/privacy/">Privacy</a>
         <a href="/support/">Support</a>
       </nav>
-      <a class="btn-secondary" href="/download/">Get RedactOffline &rarr;</a>
+      <a class="btn-secondary" href="/download/">App Store availability &rarr;</a>
     </div>
-    <p>Published by Timur Mustafin. <a href="mailto:timur@mustafin.dev">timur@mustafin.dev</a>. Last updated <span class="last-updated">August 6, 2026</span>.</p>
+    <p>Published by Timur Mustafin. <a href="mailto:timur@mustafin.dev">timur@mustafin.dev</a>. Last updated <span class="last-updated">November 30, 2026</span>.</p>
   </div>
 </footer>
 </body>
